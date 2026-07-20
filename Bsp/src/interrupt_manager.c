@@ -20,7 +20,6 @@ void tim17_10ms_tick_handler(void)
 	if(++cnt100 >=10){ //10* 10 = 100ms .
 		cnt100 =0;
 
-		wifi_fast_led_state();
 
         if(++cnt1000> 9){ // 100ms *10 =1000ms=1s 
 			cnt1000 = 0;
@@ -28,18 +27,10 @@ void tim17_10ms_tick_handler(void)
 
 			
 
-	        gpro_t.gTime_link_net_counter++;
-			gpro_t.gTimer_one_minute_cuonter++;
+	        gpro_t.gTimer_water_led_blink++;
 
 
-			if(++gpro_t.time_base_1s_counter > 59){//1s *60 =60s 
-				gpro_t.time_base_1s_counter = 0;
-                gpro_t.gTimer_one_minute++;
-			
-				
-				
 
-            }
 
 		} 
 

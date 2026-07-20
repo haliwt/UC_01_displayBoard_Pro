@@ -19,21 +19,11 @@ static uint8_t outputBuf[MAX_BUFFER_SIZE];
 volatile uint8_t transOngoingFlag;
 volatile uint8_t usart2_transOngoingFlag;
 
-void USART1_ERROR_Callback(void);
+
 
 void send_usart1_data(const uint8_t *pdata,uint8_t length)
 {
-
-  for(uint16_t i = 0; i < length; i++)
-    {
-        // 1. 等待发送寄存器为空 (TXE)
-       
-        
-        // 2. 发送当前第 i 个字节数据
-        // 注意：直接使用 pdata[i] 或 *(pdata + i)
-       UART1_DMA_Disp_Send(pdata, length);
-    }
-
+   UART1_DMA_Disp_Send(pdata, length);
 }
 
 
@@ -49,8 +39,8 @@ void sendData_Real_TimeHum(uint8_t hum,uint8_t temp)
 {
 
 	//crc=0x55;
-	outputBuf[0]=0x5A; //head : mainboard Board = 0x5A
-	outputBuf[1]=0x10; //main board device No: 0x10
+	outputBuf[0]=0xA5; //head : mainboard Board = 0x5A
+	outputBuf[1]=0x01; //main board device No: 0x10
 	outputBuf[2]=0x1A; //command : temperature of value 
 	outputBuf[3]=0x0F; // 0x0F : is data ,don't command data.
 	outputBuf[4]= 0x02; //data of length: 0x01 - 2 byte.
@@ -85,8 +75,8 @@ void sendData_Real_TimeHum(uint8_t hum,uint8_t temp)
 *******************************************************************************/
 void SendWifiData_To_PanelTime(uint8_t hours,uint8_t minutes,uint8_t seconds)
 {
-    outputBuf[0]=0x5A; //mainboard head : displayBoard = 0xA5
-	outputBuf[1]=0x10; //mainboard device No: 01
+    outputBuf[0]=0xA5; //mainboard head : displayBoard = 0xA5
+	outputBuf[1]=0x01; //mainboard device No: 01
 	outputBuf[2]=0x1C; //command : is data of hours and minutes and seconds.
 	outputBuf[3]=0x0F; // 0x0F : is data ,don't command data.
 	outputBuf[4]= 0x03; //data of length: 0x01 - 3 byte.
@@ -115,8 +105,8 @@ void SendWifiData_To_PanelTime(uint8_t hours,uint8_t minutes,uint8_t seconds)
 *********************************************************/
 void SendData_Set_Command(uint8_t cmd,uint8_t data)
 {
-    outputBuf[0]=0x5A; //main board head = 0x5A
-	outputBuf[1]= 0x10; //main board device Number:is 0x10
+    outputBuf[0]=0xA5; //main board head = 0x5A
+	outputBuf[1]= 0x01; //main board device Number:is 0x10
 	outputBuf[2]=cmd; // command type = 0x06 ->buzzer sound open or not
 	outputBuf[3]= data; // command order -> 01 - buzzer sound done, 00- don't buzzer sound 
 	outputBuf[4]=0x00; // data is length: 00 ->don't data 
@@ -146,8 +136,8 @@ void SendData_Set_Command(uint8_t cmd,uint8_t data)
 void SendWifiData_To_PanelWindSpeed(uint8_t dat1)
 {
    
-	    outputBuf[0]=0x5A; //head : displayBoard = 0xA5
-        outputBuf[1]=0x10; //device No: 01
+	    outputBuf[0]=0xA5; //head : displayBoard = 0xA5
+        outputBuf[1]=0x01; //device No: 01
         outputBuf[2]=0x1E; //command type: fan speed of value 
         outputBuf[3]=0x0F; // 0x0F : is data ,don't command data.
         outputBuf[4]= 0x01; //data of length: 0x01 - 2 byte.
@@ -178,8 +168,8 @@ void SendWifiData_To_PanelWindSpeed(uint8_t dat1)
 *******************************************************************************/
 void SendWifiData_To_Cmd(uint8_t cmd,uint8_t data)
 {
-        outputBuf[0]=0x5A; //head : main board 0x5A
-        outputBuf[1]=0x10; //main board device No: 0x10
+        outputBuf[0]=0xA5; //head : main board 0x5A
+        outputBuf[1]=0x01; //main board device No: 0x10
         outputBuf[2]=cmd; //command type: fan speed of value 
         outputBuf[3]=data; // 0x0F : is data ,don't command order.
         outputBuf[4]= 0x0; // don't data ,onlay is command order,recieve data is 1byte .
@@ -200,8 +190,8 @@ void SendWifiData_To_Cmd(uint8_t cmd,uint8_t data)
 //
 void SendWifiData_olderCmd(uint8_t cmd,uint8_t data)
 {
-        outputBuf[0]=0x5A; //head : main board 0x5A
-        outputBuf[1]=0x10; //main board device No: 0x10
+        outputBuf[0]=0xA5; //head : main board 0x5A
+        outputBuf[1]=0x01; //main board device No: 0x10
         outputBuf[2]=cmd; //command type: fan speed of value 
         outputBuf[3]=data; // 0x0F : is data ,don't command order.
        // outputBuf[4]= 0x0; // don't data ,onlay is command order,recieve data is 1byte .
@@ -231,8 +221,8 @@ void SendWifiData_olderCmd(uint8_t cmd,uint8_t data)
 *******************************************************************************/
 void SendWifiData_To_Data(uint8_t cmd,uint8_t data)
 {
-        outputBuf[0]=0x5A; //head : main board 0x5A
-        outputBuf[1]=0x10; //main board device No: 0x10
+        outputBuf[0]=0xA5; //head : main board 0x5A
+        outputBuf[1]=0x01; //main board device No: 0x10
         outputBuf[2]=cmd; //command type: fan speed of value 
         outputBuf[3]=0x0F; // 0x0F : is data ,don't command order.
         outputBuf[4]= 0x01; // don't data ,onlay is command order,recieve data is 1byte .
@@ -262,8 +252,8 @@ void SendWifiData_To_Data(uint8_t cmd,uint8_t data)
 *******************************************************************************/
 void SendWifiData_Answer_Cmd(uint8_t cmd ,uint8_t data)
 {
-        outputBuf[0]=0x5A; //head : main board 0x5A
-        outputBuf[1]=0x10; //main board device No: 0x10
+        outputBuf[0]=0xA5; //head : display board 0x5A
+        outputBuf[1]=0x01; //main board device No: 0x10
         outputBuf[2]=0xFF; // answer cmd :
         outputBuf[3]= cmd; // 0x0F : is data ,don't command order.
         outputBuf[4]= data; // don't data ,onlay is command order,recieve data is 1byte .
@@ -283,13 +273,6 @@ void SendWifiData_Answer_Cmd(uint8_t cmd ,uint8_t data)
 }
 
 
-//int fputc(int ch, FILE *f)
-//{
-   
-//	while(UART_GetFlagStatus(UART1, UART_FLAG_TXE) == RESET);
-//	UART_SendData(UART1, (uint8_t)ch);
 
-//	 return ch;
-//}
 
 

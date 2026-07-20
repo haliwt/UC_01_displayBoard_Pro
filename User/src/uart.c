@@ -12,10 +12,118 @@
 #include "ys32t031.h"
 #include "bsp.h"
 
+
+
+// UART1 初始化配置
+void UART1_Configuration(void)
+{
+  LL_UART_InitTypeDef UART_InitStructure= {0};
+
+  LL_APB1_GRP2_EnableClock(LL_APB1_GRP2_PERIPH_UART1);
+
+  LL_UART_DeInit(UART1);
+  LL_UART_StructInit(&UART_InitStructure);
+  UART_InitStructure.BaudRate = 9600;
+  UART_InitStructure.DataWidth = LL_UART_DATAWIDTH_8B;
+  UART_InitStructure.StopBits = LL_UART_STOPBITS_1;
+  UART_InitStructure.Parity = LL_UART_PARITY_NONE;
+  UART_InitStructure.TransferDirection = LL_UART_DIRECTION_TX_RX;
+  LL_UART_Init(UART1, &UART_InitStructure);
+
+  LL_UART_EnableDMAReq_TX(UART1);
+
+  LL_UART_EnableIT_RXNE(UART1);
+  //LL_UART_EnableIT_IDLE(UART1); //空闲中断
+   LL_UART_EnableIT_TC(UART1);
+  ///LL_UART_ClearFlag_IDLE(UART1);
+
+  LL_UART_Enable(UART1);
+}
+
+
+#if 0
+/*********************************************************************************
+* Function    : UART Configuration
+* Description : Configuration UART
+* Parameter   ：Baudrate
+* Retval      : NONE
+**********************************************************************************/
+void UART_Configuration(uint32_t Baudrate)
+{
+    LL_UART_InitTypeDef UART_InitStructure= {0};
+    LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
+    LL_RCC_ClocksTypeDef RCC_CLOCKS = {0};
+    
+    LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOA);
+    LL_APB1_GRP2_EnableClock(LL_APB1_GRP2_PERIPH_UART1); 
+    
+    LL_UART_DeInit(UART1);    
+    /******************************************************************
+                  CONFIG PA9 AS UART TX PIN
+    *******************************************************************/
+    GPIO_InitStruct.Pin 				= LL_GPIO_PIN_9;
+    GPIO_InitStruct.Mode 				= LL_GPIO_MODE_ALTERNATE;
+    GPIO_InitStruct.Speed 			    = LL_GPIO_SPEED_FREQ_HIGH;
+    GPIO_InitStruct.OutputType 	        = LL_GPIO_OUTPUT_PUSHPULL;
+    GPIO_InitStruct.Pull 				= LL_GPIO_PULL_UP;
+    GPIO_InitStruct.Alternate 	        = LL_GPIO_AF_1;
+    LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+    
+    /******************************************************************
+                  CONFIG PA10 AS UART RX PIN
+    *******************************************************************/
+    GPIO_InitStruct.Pin 				= LL_GPIO_PIN_10;
+    GPIO_InitStruct.Mode 				= LL_GPIO_MODE_ALTERNATE;
+    GPIO_InitStruct.Speed 			    = LL_GPIO_SPEED_FREQ_HIGH;
+    GPIO_InitStruct.OutputType 	        = LL_GPIO_OUTPUT_PUSHPULL;
+    GPIO_InitStruct.Pull 				= LL_GPIO_PULL_UP;
+    GPIO_InitStruct.Alternate 	        = LL_GPIO_AF_1;
+    LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+    /***************************************************************************
+    UART Parameter Initialization:  BaudRate     DataWidth   StopBit  ParityBit
+                                    115200         8         1        0(NO)
+    ***************************************************************************/
+    UART_InitStructure.BaudRate = Baudrate;                       
+    UART_InitStructure.DataWidth = LL_UART_DATAWIDTH_8B;        
+    UART_InitStructure.StopBits = LL_UART_STOPBITS_1;             
+    UART_InitStructure.Parity = LL_UART_PARITY_NONE ;               
+    UART_InitStructure.TransferDirection = LL_UART_DIRECTION_TX_RX;    
+    LL_UART_Init(UART1, &UART_InitStructure);                          
+
+    LL_UART_Enable(UART1); 
+    
+    LL_RCC_GetSystemClocksFreq(&RCC_CLOCKS);
+ 
+    HCLK = (RCC_CLOCKS.HCLK_Frequency)/Freq_M;
+    PCLK = (RCC_CLOCKS.PCLK_Frequency)/Freq_M;
+    
+    printf("MCU is running, HCLK=%dMHz, PCLK=%dMHz\n",HCLK,PCLK);
+    
+    LL_UART_EnableDMAReq_RX(UART1);
+    LL_UART_EnableDMAReq_TX(UART1);
+
+    
+    NVIC_SetPriority(UART1_IRQn, 3);
+    NVIC_EnableIRQ(UART1_IRQn); //配置NVIC支持UART1
+	
+	LL_UART_DisableIT_RXNE(UART1); //使能UART1的接收中断
+	LL_UART_EnableIT_IDLE(UART1); //使能UART1的空闲中断
+    LL_UART_ClearFlag_IDLE(UART1);
+
+    
+
+}
+
+#endif 
+
 void UART1_Int_Call(void)
 {
 
   volatile uint8_t data ;
+
+
+  #if 1
   if(LL_UART_IsActiveFlag_RXNE(UART1)&& LL_UART_IsEnabledIT_RXNE(UART1))
   {
     /* USER CODE BEGIN Code_UART1_Int_Call_UART_FLAG_RXNE */
@@ -35,6 +143,20 @@ void UART1_Int_Call(void)
   }
 
   UART1->ICR = 0xFF;
+
+  #else 
+   if(LL_UART_IsActiveFlag_IDLE(UART1) && LL_UART_IsEnabledIT_IDLE(UART1))
+    {
+        LL_UART_ClearFlag_IDLE(UART1);
+        LL_UART_ClearFlag_RTO(UART1);
+       data = LL_UART_ReceiveData8(UART1);
+	    usart1_isr_callback_handler(data);
+
+   	}
+
+
+
+  #endif 
 }
 
 
@@ -53,17 +175,18 @@ void UART1_DMA_Disp_Send(const uint8_t *pData, uint16_t Size)
   /* 1. 安全边界检查：指针为空或长度为0时直接退出，拒绝非法非法操作 */
   if (pData == NULL || Size == 0) return ;
   /* 1. 等待上一次 DMA 发送完成（如果通道还开启着，说明还没发完） */
-  while(LL_DMA_IsEnabledChannel(DMA, LL_DMA_CHANNEL_1));
+ // while(LL_DMA_IsActiveFlag_TC2(DMA)!= SET);  //wait transmit finish     
+  while(LL_DMA_IsEnabledChannel(DMA, LL_DMA_CHANNEL_2));
 
-  /* 2. 清除通道 1 的传输完成标志位 */
-  LL_DMA_ClearFlag_TC1(DMA);
+  /* 2. 清除通道 2 的传输完成标志位 */
+  LL_DMA_ClearFlag_TC2(DMA);
 
   /* 3. 动态重新配置内存地址和数据长度 */
-  LL_DMA_SetMemoryAddress(DMA, LL_DMA_CHANNEL_1, (uint32_t)pData);
-  LL_DMA_SetDataLength(DMA, LL_DMA_CHANNEL_1, Size);
+  LL_DMA_SetMemoryAddress(DMA, LL_DMA_CHANNEL_2, (uint32_t)pData);
+  LL_DMA_SetDataLength(DMA, LL_DMA_CHANNEL_2, Size);
 
   /* 4. 使能 DMA 通道，立刻启动硬件级发送 */
-  LL_DMA_EnableChannel(DMA, LL_DMA_CHANNEL_1);
+  LL_DMA_EnableChannel(DMA, LL_DMA_CHANNEL_2);
 }
 
 
@@ -90,34 +213,21 @@ void UART2_DMA_Wifi_Send(const uint8_t *pData, uint16_t Size)
 #endif 
 
 
-/* USER CODE BEGIN fputc */
-//#if defined ( __CC_ARM )
+
+
+/*********************************************************************************
+* Function    : Fputc
+* Description : Remapping Printf
+* Parameter   £ºCharacter
+* Retval      : Character
+**********************************************************************************/
 int fputc(int ch, FILE *f)
 {
-  uint32_t timeout = 50000; // 根据波特率设定合理的超时计数
-  LL_UART_TransmitData8(UART1, ch);
-// while(LL_UART_IsActiveFlag_TC(UART1) == RESET){//增加超时跳出，防止串口硬件异常时卡死全系统
-   
-//        if (--timeout == 0) {
-//            return ch; // 超时了，直接退出，不陪它死等
-//        }
-//    }
-  while (!LL_UART_IsActiveFlag_TXE(UART1));
-
-  return ch;
+    LL_UART_TransmitData8(UART1, ch);
+    while(LL_UART_IsActiveFlag_TC(UART1) == RESET);    
+    return ch;
 }
-////#elif defined ( __GNUC__ )
-//int _write(int file, char *ptr, int len)
-//{
-//  for (int i = 0; i < len; ++i)
-//  {
-//    LL_UART_TransmitData8(UART1, ptr[i]);
-//    while(LL_UART_IsActiveFlag_TC(UART1) == RESET);
-//  }
-//  return len;
-//}
-//#endif
-/* USER CODE END fputc */
+
 
 
 // 自己写一个安全的、绝对不依赖 C 库的字符发送函数

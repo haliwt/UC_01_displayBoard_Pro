@@ -103,18 +103,15 @@ void NVIC_Configuration(void)
 
 int main(void)
 {
-   RCC_Configuration();
+  RCC_Configuration();
   GPIO_Configuration();
   UART1_Configuration();
   TIM17_Configuration();
   IWDG_Configuration();
   DMA_Configuration();
+  UART1_TX_RX_DMA_Init();
 
   
-  
-
- 
-
   /* USER CODE BEGIN 1 */
     bsp_init();
    tx_kernel_enter(); 
