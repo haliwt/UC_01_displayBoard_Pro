@@ -2,12 +2,17 @@
 #define __BSP_CMD_LINK_H_
 #include "main.h"
 
+#define MAX_BUFFER_SIZE  12
+
+
 #define FRAME_DISPLAY_ID      0XA5
 #define FRAME_DISPLAY_CODE    0X02
 
 
 
 extern uint8_t  inputCmd[30];
+extern uint8_t outputBuf[MAX_BUFFER_SIZE];
+
 
 
 

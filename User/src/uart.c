@@ -30,14 +30,12 @@ void UART1_Configuration(void)
   UART_InitStructure.TransferDirection = LL_UART_DIRECTION_TX_RX;
   LL_UART_Init(UART1, &UART_InitStructure);
 
-  LL_UART_EnableDMAReq_TX(UART1);
-
-  LL_UART_EnableIT_RXNE(UART1);
-  //LL_UART_EnableIT_IDLE(UART1); //空闲中断
+   LL_UART_EnableDMAReq_TX(UART1);
+  
+   LL_UART_EnableIT_RXNE(UART1); ////使能UART1的接收中断
    LL_UART_EnableIT_TC(UART1);
-  ///LL_UART_ClearFlag_IDLE(UART1);
-
-  LL_UART_Enable(UART1);
+   
+    LL_UART_Enable(UART1);
 }
 
 
@@ -134,6 +132,14 @@ void UART1_Int_Call(void)
     /* USER CODE END Code_UART1_Int_Call_UART_FLAG_RXNE */
   }
 
+  if(LL_UART_IsActiveFlag_ORE(UART1)){
+
+     volatile uint32_t dummy_read = UART1->RDR;
+
+      ((void)dummy_read);
+
+  }
+
   if (LL_UART_IsActiveFlag_TC(UART1) && LL_UART_IsEnabledIT_TC(UART1))
   {
     /* USER CODE BEGIN Code_UART1_Int_Call_UART_FLAG_TC */
@@ -164,30 +170,6 @@ void UART1_Int_Call(void)
 
 
 
-/**
-  * @brief  UART1 DMA 发送函数（非阻塞）
-  * @param  pData: 待发送的数据缓冲区指针
-  * @param  Size:  发送数据长度
-  */
-void UART1_DMA_Disp_Send(const uint8_t *pData, uint16_t Size)
-{
-
-  /* 1. 安全边界检查：指针为空或长度为0时直接退出，拒绝非法非法操作 */
-  if (pData == NULL || Size == 0) return ;
-  /* 1. 等待上一次 DMA 发送完成（如果通道还开启着，说明还没发完） */
- // while(LL_DMA_IsActiveFlag_TC2(DMA)!= SET);  //wait transmit finish     
-  while(LL_DMA_IsEnabledChannel(DMA, LL_DMA_CHANNEL_2));
-
-  /* 2. 清除通道 2 的传输完成标志位 */
-  LL_DMA_ClearFlag_TC2(DMA);
-
-  /* 3. 动态重新配置内存地址和数据长度 */
-  LL_DMA_SetMemoryAddress(DMA, LL_DMA_CHANNEL_2, (uint32_t)pData);
-  LL_DMA_SetDataLength(DMA, LL_DMA_CHANNEL_2, Size);
-
-  /* 4. 使能 DMA 通道，立刻启动硬件级发送 */
-  LL_DMA_EnableChannel(DMA, LL_DMA_CHANNEL_2);
-}
 
 
 #if 0

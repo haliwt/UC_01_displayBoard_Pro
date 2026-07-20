@@ -1,6 +1,6 @@
 #include "bsp.h"
 
-#define MAX_BUFFER_SIZE  12
+
 
 
 uint8_t  inputCmd[30];
@@ -14,7 +14,7 @@ uint8_t rx_wifi_data[7];
 
 
 static uint8_t transferSize;
-static uint8_t outputBuf[MAX_BUFFER_SIZE];
+uint8_t outputBuf[MAX_BUFFER_SIZE];
 
 volatile uint8_t transOngoingFlag;
 volatile uint8_t usart2_transOngoingFlag;
@@ -88,6 +88,7 @@ void SendWifiData_To_PanelTime(uint8_t hours,uint8_t minutes,uint8_t seconds)
     outputBuf[9] = bcc_check(outputBuf,9);
 
 	transferSize=10;
+	
 	send_usart1_data(outputBuf,transferSize);
 //	if(transferSize)
 //	{

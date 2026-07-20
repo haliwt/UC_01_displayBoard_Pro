@@ -259,7 +259,12 @@ static void power_off_handler(void)
 	     break;
 
 		 case 1:
+
+		   if(gpro_t.gTimer_counter > 6){
+		   	gpro_t.gTimer_counter=0;
 		   SendData_Set_Command(0x11,0x01);
+
+		   	}
 		   gon_t.off_step = 0;
 
 		 break;

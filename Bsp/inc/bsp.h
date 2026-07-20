@@ -80,9 +80,10 @@ typedef struct _main_ref{
 
 
  //volatile uint8_t time_200ms_f;
- volatile uint8_t time_100ms_fast_led_f;
+
 
 volatile uint8_t gTimer_water_led_blink;
+volatile uint8_t gTimer_counter;
 
 }main_ref;
 
