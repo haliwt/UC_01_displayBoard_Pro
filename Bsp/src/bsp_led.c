@@ -15,7 +15,10 @@ void power_on_led_handler(void)
    LED_PLASMA_ON();
    LED_KEY_AI_ON();
    LED_WATER_INDICATE_ON();
-   LED_WATER_NOT_FULL();
+   if(gpro_t.water_pos_warning_flag == 1){
+       LED_WATER_FULL_ON();
+   }
+   else LED_WATER_FULL_OFF();
   
 }
 
@@ -33,7 +36,7 @@ void power_off_led_handler(void)
 	 LED_KEY_AI_OFF();
    //water pos led 
       LED_WATER_INDICATE_OFF();
-      LED_WATER_NOT_FULL();
+      LED_WATER_FULL_OFF();
   
  
 }
@@ -56,7 +59,7 @@ void water_full_led_blink(void)
 
    }
    else{
-     LED_WATER_NOT_FULL();
+     LED_WATER_FULL_OFF();
 
    }
 }

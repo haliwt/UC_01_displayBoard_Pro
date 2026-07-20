@@ -19,12 +19,14 @@ void key_power_short_handler(void)
 	if (gpro_t.g_power_flag ==false) 
 	{ 
 	    // 最新状态为 true，说明刚刚执行了“开机”翻转
+	   gon_t.on_step=0;
 	   SendWifiData_To_Cmd(0x01,0x01);
 	
     }
 	else 
 	{ 
 	    // 最新状态为 false，说明刚刚执行了“关机”翻转
+	     gon_t.off_step=0;
 	     SendWifiData_To_Cmd(0x01,0);
       
 	}

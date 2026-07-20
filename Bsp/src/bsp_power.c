@@ -251,7 +251,7 @@ static void power_off_handler(void)
 	switch(gon_t.off_step){
 	
 		 case 0:
-		
+		     gon_t.on_step=0;
 	         power_off_led_handler();
 		
 	        TM1639_All_Off();
