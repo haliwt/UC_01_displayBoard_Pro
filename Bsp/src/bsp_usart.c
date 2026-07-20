@@ -144,11 +144,13 @@ static void parse_cmd_or_data(uint8_t *pddata)
 	case 0x01: //power on or off
 
 	if(pddata[3] == 0x01){//power on
+	    gon_t.on_step=0;
 		gpro_t.g_power_flag = true;
 		SendWifiData_Answer_Cmd(0x01,0x01);
 	 
 	}
 	else{//power off 
+	    gon_t.off_step = 0;
 	    gpro_t.g_power_flag = false;
 		SendWifiData_Answer_Cmd(0x01,0);
 	   
