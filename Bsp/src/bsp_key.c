@@ -41,6 +41,7 @@ void key_power_short_handler(void)
 **/
 void key_power_long_handler(void)
 {
+   SendWifiData_To_Cmd(0x06,1);
    tm1639_set_timer_digit(time_t.g_time_hours);
    time_t.g_key_set_timer_flag =1;
    time_t.g_has_been_key_flag = false;
@@ -59,7 +60,7 @@ void key_power_long_handler(void)
 void key_ai_short_handler(void)
 {
    if(time_t.g_key_set_timer_flag ==0){
-   	
+   	   
 	   gpro_t.g_ai_flag = !gpro_t.g_ai_flag;
 	   if(gpro_t.g_ai_flag ==true)LED_KEY_AI_ON();
 	   else LED_KEY_AI_OFF();
@@ -79,6 +80,8 @@ void key_fan_short_handler(void)
 {
    
    if(time_t.g_key_set_timer_flag ==1){
+
+       SendWifiData_To_Cmd(0x06,1);
    	 
        gpro_t.gTimer_set_timer_counter = 0;
      // 24 -> 0 减少，不循环：减到 0 之后不再变动
@@ -114,6 +117,7 @@ void key_plasma_short_handler(void)
 { 
 
    if(time_t.g_key_set_timer_flag ==1){
+   	    SendWifiData_To_Cmd(0x06,1);
       	gpro_t.gTimer_set_timer_counter = 0;
 
      // 24 -> 0 减少，不循环：减到 0 之后不再变动

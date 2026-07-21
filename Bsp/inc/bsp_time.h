@@ -7,10 +7,10 @@
 typedef struct {
 
     bool     g_key_set_timer_flag; 
-volatile     bool     g_timer_flag; 
-    uint8_t  g_time_hours;    // 当前剩余小时 (0~99)
-    uint8_t  g_time_minutes;  // 当前剩余分钟 (0~59)
-    uint8_t  g_time_seconds;  // 当前剩余秒数 (0~59)
+    volatile     bool     g_timer_flag; 
+    int8_t  g_time_hours;    // 当前剩余小时 (0~99)
+    int8_t  g_time_minutes;  // 当前剩余分钟 (0~59)
+    int8_t  g_time_seconds;  // 当前剩余秒数 (0~59)
     bool     g_has_been_key_flag;
     
     uint32_t total_seconds;   // 总剩余秒数 (99小时最大 356,400 秒)
