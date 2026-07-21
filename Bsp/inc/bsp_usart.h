@@ -8,6 +8,7 @@ void usart1_isr_callback_handler(uint8_t data);
 
 void decoder_handler(void);
 
+uint8_t bcc_check(const unsigned char *data, int len) ;
 
 
 #endif 

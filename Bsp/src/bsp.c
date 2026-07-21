@@ -25,7 +25,7 @@ main_ref gpro_t;
  void bsp_init(void)
  {
   gpro_t.g_power_flag=0;
-  GXHT40_Init();
+  
 
 
 	
@@ -118,6 +118,7 @@ uint32_t Get_Unique_ID_32bit(void)
     return (mix % 10000000);         // 压缩成 7 位十进制（0~9999999）
 }
 
+#if 0
 /**********************************************************************
     *
     *Function Name:uint8_t bcc_check(const unsigned char *data, int len) 
@@ -135,6 +136,6 @@ uint8_t bcc_check(const unsigned char *data, int len)
     return bcc;
 }
 
-
+#endif 
 
 

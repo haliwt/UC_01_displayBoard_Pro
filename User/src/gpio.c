@@ -71,7 +71,7 @@ void GPIO_Configuration(void)
   LL_GPIO_Init(KEY_POWER_GPIO_Port, &GPIO_InitStruct);
 
   // GPIO_Output
-  LL_GPIO_ResetOutputPin(LED_WATER_FULL_GPIO_Port, LL_LED_WATER_FULL_Pin);
+  LL_GPIO_SetOutputPin(LED_WATER_FULL_GPIO_Port, LL_LED_WATER_FULL_Pin);
   LL_GPIO_StructInit(&GPIO_InitStruct);
   GPIO_InitStruct.Pin = LL_LED_WATER_FULL_Pin;
   GPIO_InitStruct.Mode = LL_GPIO_MODE_OUTPUT;
@@ -81,7 +81,7 @@ void GPIO_Configuration(void)
   LL_GPIO_Init(LED_WATER_FULL_GPIO_Port, &GPIO_InitStruct);
 
   // GPIO_Output
-  LL_GPIO_ResetOutputPin(LED_WATER_INDICAT_GPIO_Port, LL_LED_WATER_INDICAT_Pin);
+  LL_GPIO_SetOutputPin(LED_WATER_INDICAT_GPIO_Port, LL_LED_WATER_INDICAT_Pin);
   LL_GPIO_StructInit(&GPIO_InitStruct);
   GPIO_InitStruct.Pin = LL_LED_WATER_INDICAT_Pin;
   GPIO_InitStruct.Mode = LL_GPIO_MODE_OUTPUT;

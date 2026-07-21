@@ -25,7 +25,7 @@ extern "C" {
 //time couter 
 
 
-extern bool  works_interval_f;
+
 
 extern uint8_t  soft_version ;
 

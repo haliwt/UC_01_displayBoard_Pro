@@ -26,12 +26,12 @@
 
 #include "bsp_key.h"
 
-
-//
+#include "bsp_tm1639.h"
 #include "bsp_power.h"
 #include "bsp_led.h"
 #include "bsp_usart.h"
 #include "bsp_key.h"
+#include "bsp_time.h"
 #include "bsp_cmd_link.h"
 #include "bsp_threadx.h"
 
@@ -56,57 +56,27 @@
 
 typedef struct _main_ref{
 
- bool g_power_flag;
+	bool g_power_flag;
 
- bool g_ai_flag;
- uint8_t g_fan_speed;
- bool g_plasma_flag;
- bool g_tec_flag;
+	bool g_ai_flag;
+	uint8_t g_fan_speed;
+	bool g_plasma_flag;
 
- bool wifi_connected_success_flag;
- int16_t temperature;
- int16_t humidity;
 
- uint8_t ntc_temperature_value;
-
- bool fan_warning_f;
- bool dma_dong_flag ;
- bool tec_control_flag;
- bool g_water_pump_flag;
-	    
-
- uint16_t fan_adc_value;
- uint16_t ntc_adc_value;
-
- //wifi reference 
- bool link_net_flag;
- bool g_is_net_flag;
- uint8_t wifi_linking_tencent_f;
- uint8_t wifi_read_net_data_f;
-
- uint16_t water_pos_1_flag ;
- uint16_t water_pos_2_flag ;
- uint16_t water_pos_3_flag ;
- uint16_t water_pos_warning_value;
- bool water_pos_warning_flag ;
+	int16_t temperature;
+	int16_t humidity;
 
 
 
- //volatile uint8_t time_200ms_f;
- volatile uint8_t time_100ms_fast_led_f;
+	bool dma_dong_flag ;
 
+	bool fan_warning_flag;
 
+	bool water_pos_warning_flag ;
 
- volatile uint8_t  time_base_1s_counter;
-
-
-  volatile uint8_t gTimer_one_minute;
-
-volatile uint8_t gTime_link_net_counter;
-volatile uint8_t gTimer_one_minute_cuonter;
-
-
-
+    volatile uint8_t gTimer_water_led_blink;
+	volatile uint8_t gTimer_counter;
+	volatile uint8_t gTimer_set_timer_counter ;
 
 }main_ref;
 
@@ -117,14 +87,12 @@ extern main_ref gpro_t;
 void bsp_init(void);
 
 
-void task_scheduler(void);
-
-void Task_beep_called_100ms(void);
 
 
 
-uint32_t Get_Unique_ID_32bit(void);
-uint8_t bcc_check(const unsigned char *data, int len) ;
+
+
+
 
 
 
