@@ -101,7 +101,7 @@ static void power_on_initial(void)
 	   gpro_t.fan_warning_flag=0;
 	  //wifi 
 	  //gpro_t.water_pos_warning_flag=0;
-
+      
 	  TM1639_Clear();
   
       gon_t.on_step =1;

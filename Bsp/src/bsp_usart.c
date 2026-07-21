@@ -146,12 +146,14 @@ static void parse_cmd_or_data(uint8_t *pddata)
 	if(pddata[3] == 0x01){//power on
 	    gon_t.on_step=0;
 		gpro_t.g_power_flag = true;
+	    power_on_led_handler();
 		SendWifiData_Answer_Cmd(0x01,0x01);
 	 
 	}
 	else{//power off 
 	    gon_t.off_step = 0;
 	    gpro_t.g_power_flag = false;
+	    power_off_led_handler();
 		SendWifiData_Answer_Cmd(0x01,0);
 	   
 	}
@@ -424,6 +426,7 @@ static void parse_copy_cmd_or_data_handler(uint8_t *pdata)
 
 			  }
 			  else{
+			  	gon_t.on_step  =0;
 		        gpro_t.g_power_flag = true;
 				 power_on_led_handler();
 			    
@@ -436,6 +439,7 @@ static void parse_copy_cmd_or_data_handler(uint8_t *pdata)
 
 				  }
 				  else{
+				  	gon_t.off_step =0;
 			        gpro_t.g_power_flag = false;
 					power_off_led_handler();
 				    
