@@ -41,11 +41,17 @@ void key_power_short_handler(void)
 **/
 void key_power_long_handler(void)
 {
-   SendWifiData_To_Cmd(0x06,1);
-   tm1639_set_timer_digit(time_t.g_time_hours);
-   time_t.g_key_set_timer_flag =1;
-   time_t.g_has_been_key_flag = false;
-   gpro_t.gTimer_set_timer_counter = 0;
+	SendWifiData_To_Cmd(0x06,1);
+	if(time_t.is_minute_mode ==1 && time_t.g_timer_flag ==true){
+		tm1639_set_timer_digit(time_t.g_time_minutes);
+	}
+	else{
+		tm1639_set_timer_digit(time_t.g_time_hours);
+
+	}
+	time_t.g_key_set_timer_flag =1; //设置定时标志位 
+	time_t.g_has_been_key_flag = false;  //清除，按键输入定时数字标志位
+	gpro_t.gTimer_set_timer_counter = 0; // 设置进入设置定时设置的时间-开始的。
 
 }
 
@@ -88,9 +94,10 @@ void key_fan_short_handler(void)
 	        time_t.g_time_hours--;
             if (time_t.g_time_hours < 0) time_t.g_time_hours = 0; 
                 
-            
-		time_t.g_has_been_key_flag = true;
-        tm1639_display_time_digit(time_t.g_time_hours);
+        time_t.g_has_been_key_flag = true;
+		time_t.is_minute_mode =0;
+		time_t.g_time_minutes =0;
+	    tm1639_display_time_digit(time_t.g_time_hours);
    }
    else{
    
@@ -125,10 +132,10 @@ void key_plasma_short_handler(void)
          if (time_t.g_time_hours < 24) time_t.g_time_hours++;
             
 		time_t.g_has_been_key_flag = true;
-
+        time_t.is_minute_mode =0; 
+		time_t.g_time_minutes =0;
 		tm1639_display_time_digit(time_t.g_time_hours);
-
-   }
+    }
    else{
 
    if(gpro_t.g_ai_flag == true) return;

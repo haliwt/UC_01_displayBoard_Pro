@@ -104,7 +104,10 @@ static void power_on_initial(void)
 	  time_t.g_time_hours =0;
 	  time_t.g_time_minutes =0;
 	  time_t.g_time_seconds =0 ;
-	  time_t.g_one_hour_left = 0;
+	  time_t.is_minute_mode =0;//time_t.g_one_hour_left = 0;
+	  time_t.is_timeout = false;
+	  time_t.is_first_one_hour =0;
+	  
 	
        //error 
 	   gpro_t.fan_warning_flag=0;
@@ -159,15 +162,24 @@ void power_on_handler(void)
         // 如果按键任务设置完温度，将 g_pro.g_immediate_heat_f 置为 1
           if(time_t.g_key_set_timer_flag == true && gpro_t.gTimer_set_timer_counter > 3){
 
-			  tm1639_set_timer_digit(time_t.g_time_hours);
-		      if(time_t.g_time_hours > 0 && time_t.g_has_been_key_flag == 1){
+			  if(time_t.is_minute_mode ==1 && time_t.g_timer_flag ==true){
+					tm1639_set_timer_digit(time_t.g_time_minutes);
+				}
+				else{
+					tm1639_set_timer_digit(time_t.g_time_hours);
+
+				}
+		      if((time_t.g_time_hours > 0) && time_t.g_has_been_key_flag == 1){
 			  	time_t.g_has_been_key_flag =0;
 			  	time_t.g_timer_flag = true;
 				time_t.g_time_seconds =0;
 			    time_t.g_time_minutes=0;
-				time_t.g_one_hour_left = 0;
+				time_t.is_minute_mode = 0; //time_t.g_one_hour_left = 0;
 		      }
-			  else time_t.g_timer_flag = false;
+			  else if(time_t.g_time_minutes ==0){
+			  	time_t.g_timer_flag = false;
+
+			  }
 			  
 			  time_t.g_key_set_timer_flag= false;
 			  
@@ -290,19 +302,34 @@ static void handler_time_timer(void)
                if(time_t.g_time_minutes < 0){
 
 			      time_t.g_time_minutes = 59;
-				  time_t.g_time_hours --;
-			      if(time_t.g_time_hours == 0 ){
-                       time_t.g_one_hour_left = 1;
+
+			      if(time_t.is_first_one_hour == false && time_t.g_time_hours !=1 && time_t.g_time_hours !=0){
+                        time_t.is_first_one_hour = true;
+				  }
+				  else{
+				  	time_t.g_time_hours --;
+
+				  }
+				  
+			      if(time_t.g_time_hours == 0){
+                       time_t.is_minute_mode = 1;//time_t.g_one_hour_left = 1;
                   }
                   else if(time_t.g_time_hours < 0){
-                      time_t.g_one_hour_left = 0;
-					  gon_t.off_step=0;
-	                  SendWifiData_To_Cmd(0x01,0);
+                      time_t.is_minute_mode = 0; //time_t.g_one_hour_left = 0;
+					  time_t.is_timeout = true;
 				  }
 
 			   }
            
         }
+
+		if(time_t.is_timeout == true){
+
+            gon_t.off_step=0;
+	        SendWifiData_To_Cmd(0x01,0);
+		    tx_thread_sleep(2);
+
+		}
 
 	    break;
 
@@ -310,7 +337,7 @@ static void handler_time_timer(void)
 
       }
 
-	  if(time_t.g_one_hour_left == 1 && time_t.g_timer_flag==1){
+	  if(time_t.is_minute_mode == 1 && time_t.g_timer_flag==1){
          tm1639_display_time_digit(time_t.g_time_minutes);
 	  }
 	  else{
