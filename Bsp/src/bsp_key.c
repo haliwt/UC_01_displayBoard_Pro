@@ -107,9 +107,10 @@ void key_fan_short_handler(void)
       gpro_t.g_fan_speed++;
       if (gpro_t.g_fan_speed > 3) {
          gpro_t.g_fan_speed= 1; // 确保异常时能正确恢复到 1 档
-         SendWifiData_To_Data(0x1E,gpro_t.g_fan_speed);
+        
       }
-
+	  SendWifiData_To_Data(0x1E,gpro_t.g_fan_speed);
+      tx_thread_sleep(2);
    }
    
 }

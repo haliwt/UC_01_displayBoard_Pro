@@ -68,6 +68,16 @@ void water_full_led_blink(void)
 *@param:
 *@notice
 **/
+void power_off_led_blink_handler(void)
+{
+
+   if(gpro_t.gTimer_counter > 1){
+        gpro_t.gTimer_counter=0;
+		LED_POWER_TOGGLE();
+
+   }
+
+}
 
 
 

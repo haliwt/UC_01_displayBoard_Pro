@@ -371,17 +371,15 @@ static void power_off_handler(void)
 	         power_off_led_handler();
 		
 	        TM1639_All_Off();
+			 gpro_t.gTimer_counter=0;
 		     gon_t.off_step = 1;
 	     break;
 
 		 case 1:
 
-		   if(gpro_t.gTimer_counter > 6){
-		   	gpro_t.gTimer_counter=0;
-		   SendData_Set_Command(0x11,0x01);
-
-		   	}
-		   gon_t.off_step = 0;
+		
+		   power_off_led_blink_handler();
+		  
 
 		 break;
 	
