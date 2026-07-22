@@ -104,6 +104,7 @@ static void power_on_initial(void)
 	  time_t.g_time_hours =0;
 	  time_t.g_time_minutes =0;
 	  time_t.g_time_seconds =0 ;
+	  time_t.g_one_hour_left = 0;
 	
        //error 
 	   gpro_t.fan_warning_flag=0;
@@ -164,6 +165,7 @@ void power_on_handler(void)
 			  	time_t.g_timer_flag = true;
 				time_t.g_time_seconds =0;
 			    time_t.g_time_minutes=0;
+				time_t.g_one_hour_left = 0;
 		      }
 			  else time_t.g_timer_flag = false;
 			  
@@ -289,15 +291,17 @@ static void handler_time_timer(void)
 
 			      time_t.g_time_minutes = 59;
 				  time_t.g_time_hours --;
-
-				  if(time_t.g_time_hours < 0){
-    
+			      if(time_t.g_time_hours == 0 ){
+                       time_t.g_one_hour_left = 1;
+                  }
+                  else if(time_t.g_time_hours < 0){
+                      time_t.g_one_hour_left = 0;
 					  gon_t.off_step=0;
 	                  SendWifiData_To_Cmd(0x01,0);
 				  }
 
 			   }
-
+           
         }
 
 	    break;
@@ -305,6 +309,14 @@ static void handler_time_timer(void)
 
 
       }
+
+	  if(time_t.g_one_hour_left == 1 && time_t.g_timer_flag==1){
+         tm1639_display_time_digit(time_t.g_time_minutes);
+	  }
+	  else{
+
+	     tm1639_display_time_digit(time_t.g_time_hours);
+       }
 
 }
 /************************************************************************

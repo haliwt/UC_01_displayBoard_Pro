@@ -7,6 +7,7 @@
 typedef struct {
 
     bool     g_key_set_timer_flag; 
+	bool     g_one_hour_left;
     volatile     bool     g_timer_flag; 
     int8_t  g_time_hours;    // 当前剩余小时 (0~99)
     int8_t  g_time_minutes;  // 当前剩余分钟 (0~59)

@@ -85,9 +85,10 @@ void key_fan_short_handler(void)
    	 
        gpro_t.gTimer_set_timer_counter = 0;
      // 24 -> 0 减少，不循环：减到 0 之后不再变动
-            if (time_t.g_time_hours > 0) {
-                time_t.g_time_hours--;
-            }
+	        time_t.g_time_hours--;
+            if (time_t.g_time_hours < 0) time_t.g_time_hours = 0; 
+                
+            
 		time_t.g_has_been_key_flag = true;
         tm1639_display_time_digit(time_t.g_time_hours);
    }
@@ -121,9 +122,8 @@ void key_plasma_short_handler(void)
       	gpro_t.gTimer_set_timer_counter = 0;
 
      // 24 -> 0 减少，不循环：减到 0 之后不再变动
-            if (time_t.g_time_hours < 24) {
-                time_t.g_time_hours--;
-            }
+         if (time_t.g_time_hours < 24) time_t.g_time_hours++;
+            
 		time_t.g_has_been_key_flag = true;
 
 		tm1639_display_time_digit(time_t.g_time_hours);
