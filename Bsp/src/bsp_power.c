@@ -41,6 +41,13 @@ Run_Ref_t gl_ref;
 // 1ms 系统心跳计数器
 
 // --- 任务函数声明 ---
+<<<<<<< HEAD
+=======
+
+static void handler_display_gxht40ad_value(void);
+static void handler_AI_module_action(void);
+
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 static void handler_display_aht30_value(void);
 static void handler_AI_module_action(void);
@@ -50,10 +57,15 @@ static void handler_water_full_blink(void);
 // 2. 任务注册表：将标志位地址与函数关联
 static Task_Config_t g_tasks[] = {
     // last_tick,  period(ms),  task_handler
+<<<<<<< HEAD
     {0,            55,         handler_AI_module_action},//10ms*50=500ms
     {0,            100,        handler_display_aht30_value},
     {0,			   60,		   handler_water_full_blink}
     
+=======
+    {0,            50,         handler_AI_module_action},//10ms*50=500ms
+    {0,            100,        handler_display_gxht40ad_value},
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
  
  };
 
@@ -96,6 +108,7 @@ static void power_on_initial(void)
    	  gon_t.off_step = 0;
       gpro_t.g_fan_speed =3;
       gpro_t.g_plasma_flag = true;
+<<<<<<< HEAD
 	  gpro_t.g_ai_flag = true; //default
 	  gpro_t.g_tec_flag = true;
 	  
@@ -111,6 +124,14 @@ static void power_on_initial(void)
       
 	   gpro_t.fan_warning_flag= false ;
 	 
+=======
+	  gpro_t.g_ai_flag = true;
+	
+       //error 
+	   gpro_t.fan_warning_flag=0;
+	  //wifi 
+	  //gpro_t.water_pos_warning_flag=0;
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
       
 	  TM1639_Clear();
   
@@ -121,10 +142,16 @@ static void power_on_initial(void)
 
    case 1:
     
+<<<<<<< HEAD
      //tm1639_display_temperature_digit(gpro_t.temperature);
      //tm1639_display_temperature_digit(gpro_t.temperature) ;//tm1639_display_time_digit(0);
      //tm1639_display_humidity_digit(gpro_t.humidity);
     tm1639_display_temp_humidity(gpro_t.temperature, gpro_t.humidity);
+=======
+     tm1639_display_temperature_digit(gpro_t.temperature);
+
+     tm1639_display_humidity_digit(gpro_t.humidity);
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
     gon_t.on_step =2;
 
 
@@ -217,9 +244,14 @@ void power_on_cycle_handler(void)
  * 返回值:无
  *
  ************************************************************************/
+<<<<<<< HEAD
 void handler_display_aht30_value(void)
 {
   #if 0
+=======
+void handler_display_gxht40ad_value(void)
+{
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
    if(gpro_t.fan_warning_flag==false){
 	 tm1639_display_temperature_digit(gpro_t.temperature);
 
@@ -228,6 +260,7 @@ void handler_display_aht30_value(void)
    	}
     else{
        SMG_Display_Err(0x02);//is fan is warning.
+<<<<<<< HEAD
 
 	}
  #else 
@@ -238,6 +271,10 @@ void handler_display_aht30_value(void)
 
 
  #endif 
+=======
+
+	}
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 
 }
@@ -250,6 +287,7 @@ void handler_display_aht30_value(void)
 static void handler_AI_module_action(void)
 {
    ai_module_hanlder();
+<<<<<<< HEAD
    
 }
 /**
@@ -264,6 +302,10 @@ static void handler_water_full_blink(void)
 }
 
 
+=======
+   water_full_led_blink();
+}
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 /************************************************************************
  *
  * Function Name: 
@@ -280,12 +322,15 @@ static void power_off_handler(void)
 	
 		 case 0:
 		     gon_t.on_step=0;
+<<<<<<< HEAD
 		  //time
 			  time_t.g_has_been_key_flag = false;
 			  time_t.g_timer_flag =0;
 			  time_t.g_time_hours =0;
 			  time_t.g_time_minutes =0;
 			  time_t.g_time_seconds =0 ;
+=======
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 	         power_off_led_handler();
 		
 	        TM1639_All_Off();
@@ -296,7 +341,11 @@ static void power_off_handler(void)
 
 		   if(gpro_t.gTimer_counter > 6){
 		   	gpro_t.gTimer_counter=0;
+<<<<<<< HEAD
 		    SendData_Set_Command(0x11,0x01);
+=======
+		   SendData_Set_Command(0x11,0x01);
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 		   	}
 		   gon_t.off_step = 0;
@@ -311,6 +360,29 @@ static void power_off_handler(void)
   * @param: 
   *
 **/
+<<<<<<< HEAD
+=======
+
+
+
+
+
+/**
+	*
+	*@brief 
+	*@notice
+	*@param
+	*
+**/
+
+/**
+  * @brief  
+  * @note  
+  * @param: 
+  *
+**/
+uint8_t power_counter;
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 void power_on_off_handler(void)
 {
 
@@ -330,6 +402,12 @@ void power_on_off_handler(void)
 	  break;
       }
 
+<<<<<<< HEAD
+=======
+ 
+
+	
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 }
 /**
   * @brief  

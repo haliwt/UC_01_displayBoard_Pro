@@ -1,14 +1,21 @@
 #ifndef __BSP_TM1639_H
 #define __BSP_TM1639_H
 #include "main.h"
+<<<<<<< HEAD
 #include "gpio.h"
+=======
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 
 // TM1639 引脚定义
 #define TM1639_STB_PIN                LL_MCU_STB_Pin    
 #define TM1639_DIO_PIN                LL_MCU_DIO_Pin
 #define TM1639_CLK_PIN                LL_MCU_CLK_Pin
+<<<<<<< HEAD
 #define TM1639_GPIO_PORT              GPIOB
+=======
+#define TM1639_GPIO_PORT              GPIOA
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 // TM1639 引脚擝作宝定�?
 #define TM1639_CLK_SetHigh()          do{TM1639_GPIO_PORT -> BSRR =TM1639_CLK_PIN ; }while(0)//HAL_GPIO_WritePin(TM1639_GPIO, TM1639_CLK_PIN, GPIO_PIN_SET)
@@ -94,6 +101,7 @@ void TM1639_Display_On(void);
 
 void TM1639_All_Off(void);                  // 关闭�?有显示（包括数砝管和LED�?
 
+<<<<<<< HEAD
 //void tm1639_display_temperature_digit(uint8_t num);
 //void tm1639_display_time_digit(uint8_t num);
 
@@ -102,13 +110,20 @@ void tm1639_display_temperature_digit(uint8_t num);
 
 
 
+=======
+void tm1639_display_temperature_digit(uint8_t num);
+
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 void tm1639_display_humidity_digit(uint8_t num);
 
 
 void SMG_Display_Err(uint8_t idata);
 
+<<<<<<< HEAD
 void tm1639_display_temp_humidity(uint8_t temp, uint8_t humidity);
 
+=======
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 
 #endif /* __BSP_TM1639_H_ */

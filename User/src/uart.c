@@ -13,6 +13,7 @@
 #include "bsp.h"
 
 
+<<<<<<< HEAD
 // UART2 初始化配置
 void UART2_Configuration(void)
 {
@@ -36,6 +37,9 @@ void UART2_Configuration(void)
 
 
 #if 0 //older pcb
+=======
+
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 // UART1 初始化配置
 void UART1_Configuration(void)
 {
@@ -60,7 +64,11 @@ void UART1_Configuration(void)
     LL_UART_Enable(UART1);
 }
 
+<<<<<<< HEAD
 #endif 
+=======
+
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 #if 0
 /*********************************************************************************
 * Function    : UART Configuration

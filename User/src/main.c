@@ -109,7 +109,11 @@ int main(void)
   TIM17_Configuration();
   IWDG_Configuration();
   DMA_Configuration();
+<<<<<<< HEAD
   UART2_TX_RX_DMA_Init();
+=======
+  UART1_TX_RX_DMA_Init();
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
   NVIC_Configuration();
   /* USER CODE BEGIN 1 */

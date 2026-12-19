@@ -58,25 +58,56 @@ typedef struct _main_ref{
 
 	bool g_power_flag;
 
+<<<<<<< HEAD
 	bool g_ai_flag;
 	uint8_t g_fan_speed;
 	bool g_plasma_flag;
 	bool g_tec_flag;
 	
+=======
+ bool g_ai_flag;
+ uint8_t g_fan_speed;
+ bool g_plasma_flag;
+
+
+
+ int16_t temperature;
+ int16_t humidity;
+
+
+
+ bool dma_dong_flag ;
+
+	    
+
+
+ bool fan_warning_flag;
+
+ bool water_pos_warning_flag ;
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 
 	int16_t temperature;
 	int16_t humidity;
 
+<<<<<<< HEAD
 	bool dma_dong_flag ;
 
 	bool fan_warning_flag;
+=======
+ //volatile uint8_t time_200ms_f;
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 	bool water_pos_warning_flag ;
 
+<<<<<<< HEAD
     volatile uint8_t gTimer_water_led_blink;
 	volatile uint8_t gTimer_counter;
 	volatile uint8_t gTimer_set_timer_counter ;
+=======
+volatile uint8_t gTimer_water_led_blink;
+volatile uint8_t gTimer_counter;
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 }main_ref;
 

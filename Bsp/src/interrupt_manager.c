@@ -24,6 +24,7 @@ void tim17_10ms_tick_handler(void)
        
             gpro_t.gTimer_counter++;
 			
+<<<<<<< HEAD
             gpro_t.gTimer_set_timer_counter++;
 	        gpro_t.gTimer_water_led_blink++;
 			
@@ -31,6 +32,16 @@ void tim17_10ms_tick_handler(void)
 
      } 
 
+=======
+
+	        gpro_t.gTimer_water_led_blink++;
+
+
+
+
+		} 
+
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 	
 
 }

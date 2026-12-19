@@ -13,8 +13,12 @@ static const uint8_t TM1639_Number_Table[] = {
     0xD7, // 6: 0111 1101  --0x7D 
     0x70, // 7: 0000 0111
     0xF7, // 8: 0111 1111
+<<<<<<< HEAD
     0xF6,  // 9: 0110 1111
     0x00, // 10: null 
+=======
+    0xF6  // 9: 0110 1111
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 };
 
 // 字母和特殊字符显示码
@@ -211,7 +215,11 @@ void TM1639_Write_Digit_Full(uint8_t addr_h, uint8_t addr_l, uint8_t data)
  * @param  data: 要显示的段码数据
  * @retval None
  */
+<<<<<<< HEAD
 void tm1639_display_humidity_digit(uint8_t num)
+=======
+void tm1639_display_temperature_digit(uint8_t num)
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 {
     static uint8_t ten, one;
     
@@ -222,11 +230,19 @@ void tm1639_display_humidity_digit(uint8_t num)
     
     // 写入十位（最左边�?
     
+<<<<<<< HEAD
     TM1639_Write_Digit_Full(TM1639_ADDR_DIG3_H, TM1639_ADDR_DIG1_L, TM1639_Number_Table[ten]);
         
     // 写入十位（中间）
  
     TM1639_Write_Digit_Full(TM1639_ADDR_DIG4_H, TM1639_ADDR_DIG2_L, TM1639_Number_Table[one]);
+=======
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG1_H, TM1639_ADDR_DIG1_L, TM1639_Number_Table[ten]);
+        
+    // 写入十位（中间）
+ 
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG2_H, TM1639_ADDR_DIG2_L, TM1639_Number_Table[one]|TM1639_DOT);
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 	 
 }
@@ -237,7 +253,11 @@ void tm1639_display_humidity_digit(uint8_t num)
  * @param  dot_pos: 小数点位�?(0-2)�?0表示第一位数字后的小数点
  * @retval None
  */
+<<<<<<< HEAD
 void tm1639_display_temperature_digit(uint8_t num)
+=======
+void tm1639_display_humidity_digit(uint8_t num)
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 {
 	 static uint8_t ten, one;
     
@@ -248,6 +268,7 @@ void tm1639_display_temperature_digit(uint8_t num)
     
     // 写入十位（最左边�?
     
+<<<<<<< HEAD
     TM1639_Write_Digit_Full(TM1639_ADDR_DIG1_H, TM1639_ADDR_DIG3_L, TM1639_Number_Table[ten]);
         
     // 写入十位（中间）
@@ -255,6 +276,16 @@ void tm1639_display_temperature_digit(uint8_t num)
     TM1639_Write_Digit_Full(TM1639_ADDR_DIG2_H, TM1639_ADDR_DIG4_L, TM1639_Number_Table[one]|TM1639_DOT);
 
 }
+=======
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG3_H, TM1639_ADDR_DIG3_L, TM1639_Number_Table[ten]|TM1639_DOT);
+        
+    // 写入十位（中间）
+ 
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG4_H, TM1639_ADDR_DIG4_L, TM1639_Number_Table[one]);
+
+}
+
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 /**
  * @brief  清空显示
  * @param  None
@@ -345,6 +376,7 @@ void SMG_Display_Err(uint8_t idata)
 }
 
 
+<<<<<<< HEAD
 /******************************************************************************
 	*
 	*Function Name: 表驱动 代码结构
@@ -390,6 +422,8 @@ void tm1639_display_temp_humidity(uint8_t temp, uint8_t humidity)
     write_pair(humidity, &k_humi_map);
 }
 
+=======
+>>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 
 
