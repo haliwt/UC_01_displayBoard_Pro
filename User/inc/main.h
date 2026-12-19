@@ -75,6 +75,7 @@ extern "C" {
 /* USER CODE END prototypes */
 
 /* Private defines -----------------------------------------------------------*/
+#if 0
 
 //LED KEY GPIO
 #define KEY_POWER_GPIO_Port 		GPIOB
@@ -123,6 +124,8 @@ extern "C" {
 
 #define LED_WATER_FULL_GPIO_Port GPIOC
 #define LL_LED_WATER_FULL_Pin LL_GPIO_PIN_13
+
+#endif 
 
 /* USER CODE BEGIN Private defines */
 

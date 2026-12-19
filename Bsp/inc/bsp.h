@@ -61,12 +61,12 @@ typedef struct _main_ref{
 	bool g_ai_flag;
 	uint8_t g_fan_speed;
 	bool g_plasma_flag;
+	bool g_tec_flag;
+	
 
 
 	int16_t temperature;
 	int16_t humidity;
-
-
 
 	bool dma_dong_flag ;
 

@@ -105,11 +105,11 @@ int main(void)
 {
   RCC_Configuration();
   GPIO_Configuration();
-  UART1_Configuration();
+  UART2_Configuration();
   TIM17_Configuration();
   IWDG_Configuration();
   DMA_Configuration();
-  UART1_TX_RX_DMA_Init();
+  UART2_TX_RX_DMA_Init();
 
   NVIC_Configuration();
   /* USER CODE BEGIN 1 */

@@ -24,7 +24,7 @@ extern "C" {
 void UART1_Int_Call(void);
 
 
-void UART1_Configuration(void);
+void UART2_Configuration(void);//void UART1_Configuration(void);
 
 
 

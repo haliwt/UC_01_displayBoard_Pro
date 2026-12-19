@@ -13,7 +13,29 @@
 #include "bsp.h"
 
 
+// UART2 初始化配置
+void UART2_Configuration(void)
+{
+  LL_UART_InitTypeDef UART_InitStructure= {0};
 
+  LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_UART2);
+
+  LL_UART_DeInit(UART2);
+  LL_UART_StructInit(&UART_InitStructure);
+  UART_InitStructure.BaudRate = 115200;
+  UART_InitStructure.DataWidth = LL_UART_DATAWIDTH_8B;
+  UART_InitStructure.StopBits = LL_UART_STOPBITS_1;
+  UART_InitStructure.Parity = LL_UART_PARITY_NONE;
+  UART_InitStructure.TransferDirection = LL_UART_DIRECTION_TX_RX;
+  LL_UART_Init(UART2, &UART_InitStructure);
+
+  LL_UART_Enable(UART2);
+}
+
+
+
+
+#if 0 //older pcb
 // UART1 初始化配置
 void UART1_Configuration(void)
 {
@@ -38,7 +60,7 @@ void UART1_Configuration(void)
     LL_UART_Enable(UART1);
 }
 
-
+#endif 
 #if 0
 /*********************************************************************************
 * Function    : UART Configuration

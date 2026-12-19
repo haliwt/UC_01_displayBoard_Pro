@@ -13,7 +13,7 @@ static const uint8_t TM1639_Number_Table[] = {
     0xD7, // 6: 0111 1101  --0x7D 
     0x70, // 7: 0000 0111
     0xF7, // 8: 0111 1111
-    0xF6  // 9: 0110 1111
+    0xF6,  // 9: 0110 1111
     0x00, // 10: null 
 };
 
@@ -222,11 +222,11 @@ void tm1639_display_humidity_digit(uint8_t num)
     
     // 写入十位（最左边�?
     
-    TM1639_Write_Digit_Full(TM1639_ADDR_DIG1_H, TM1639_ADDR_DIG1_L, TM1639_Number_Table[ten]);
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG3_H, TM1639_ADDR_DIG1_L, TM1639_Number_Table[ten]);
         
     // 写入十位（中间）
  
-    TM1639_Write_Digit_Full(TM1639_ADDR_DIG2_H, TM1639_ADDR_DIG2_L, TM1639_Number_Table[one]|TM1639_DOT);
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG4_H, TM1639_ADDR_DIG2_L, TM1639_Number_Table[one]);
 
 	 
 }
@@ -237,7 +237,7 @@ void tm1639_display_humidity_digit(uint8_t num)
  * @param  dot_pos: 小数点位�?(0-2)�?0表示第一位数字后的小数点
  * @retval None
  */
-void tm1639_display_time_digit(uint8_t num)
+void tm1639_display_temperature_digit(uint8_t num)
 {
 	 static uint8_t ten, one;
     
@@ -248,33 +248,13 @@ void tm1639_display_time_digit(uint8_t num)
     
     // 写入十位（最左边�?
     
-    TM1639_Write_Digit_Full(TM1639_ADDR_DIG3_H, TM1639_ADDR_DIG3_L, TM1639_Number_Table[ten]|TM1639_DOT);
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG1_H, TM1639_ADDR_DIG3_L, TM1639_Number_Table[ten]);
         
     // 写入十位（中间）
  
-    TM1639_Write_Digit_Full(TM1639_ADDR_DIG4_H, TM1639_ADDR_DIG4_L, TM1639_Number_Table[one]);
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG2_H, TM1639_ADDR_DIG4_L, TM1639_Number_Table[one]|TM1639_DOT);
 
 }
-
-
-void tm1639_set_timer_digit(uint8_t num)
-{
-
-
-	///tm1639_display_time_digit(num);
-
-   // tx_thread_sleep(30);
-    
-    TM1639_Write_Digit_Full(TM1639_ADDR_DIG3_H, TM1639_ADDR_DIG3_L, TM1639_Number_Table[10]|TM1639_DOT);
-        
-    // 写入十位（中间）
-    TM1639_Write_Digit_Full(TM1639_ADDR_DIG4_H, TM1639_ADDR_DIG4_L, TM1639_Number_Table[10]);
-	tx_thread_sleep(30);
-	tm1639_display_time_digit(num);
-
-}
-
-
 /**
  * @brief  清空显示
  * @param  None
@@ -364,6 +344,51 @@ void SMG_Display_Err(uint8_t idata)
 
 }
 
+
+/******************************************************************************
+	*
+	*Function Name: 表驱动 代码结构
+	*Funcion: 
+	*Input Ref: 
+	*Return Ref:
+	*
+******************************************************************************/
+
+//typedef struct {
+ //   uint8_t ten_h, ten_l, one_h, one_l, dot_mask;
+//} tm1639_pair_t;
+
+
+typedef struct {
+    uint8_t ten_h;
+    uint8_t ten_l;
+    uint8_t one_h;
+    uint8_t one_l;
+    uint8_t dot_mask;
+} tm1639_pair_t;
+
+
+static const tm1639_pair_t k_temp_map = {
+    TM1639_ADDR_DIG1_H, TM1639_ADDR_DIG3_L,
+    TM1639_ADDR_DIG2_H, TM1639_ADDR_DIG4_L, TM1639_DOT
+};
+static const tm1639_pair_t k_humi_map = {
+    TM1639_ADDR_DIG3_H, TM1639_ADDR_DIG1_L,
+    TM1639_ADDR_DIG4_H, TM1639_ADDR_DIG2_L, 0U
+};
+
+static void write_pair(uint8_t val, const tm1639_pair_t *m)
+{
+    uint8_t v = (val > 99U) ? 99U : val;
+    TM1639_Write_Digit_Full(m->ten_h, m->ten_l, TM1639_Number_Table[v / 10U]);
+    TM1639_Write_Digit_Full(m->one_h, m->one_l,(uint8_t)(TM1639_Number_Table[v % 10U] | m->dot_mask));
+}
+
+void tm1639_display_temp_humidity(uint8_t temp, uint8_t humidity)
+{
+    write_pair(temp, &k_temp_map);
+    write_pair(humidity, &k_humi_map);
+}
 
 
 

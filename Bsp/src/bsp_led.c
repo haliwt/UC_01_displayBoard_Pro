@@ -14,15 +14,10 @@ void power_on_led_handler(void)
    LED_FAN_ON();
    LED_PLASMA_ON();
    LED_KEY_AI_ON();
-   LED_WATER_INDICATE_ON();
-   if(gpro_t.water_pos_warning_flag == 1){
-       LED_WATER_FULL_ON();
-   }
-   else LED_WATER_FULL_OFF();
-  
+   LED_WATER_ON();
+   LED_HUM_ON();  //2026-12-16
+   LED_PWR_ON();//2026-12-16
 }
-
-
 /**
 *@brief:  
 *@param:
@@ -34,9 +29,10 @@ void power_off_led_handler(void)
 	 LED_FAN_OFF();
 	 LED_PLASMA_OFF();
 	 LED_KEY_AI_OFF();
-   //water pos led 
-      LED_WATER_INDICATE_OFF();
-      LED_WATER_FULL_OFF();
+	 LED_WATER_OFF();
+	 LED_HUM_OFF();    //2026-12-16
+	 LED_PWR_OFF();    //2026-12-16
+  
   
  
 }
@@ -48,20 +44,15 @@ void power_off_led_handler(void)
 **/
 void water_full_led_blink(void)
 {
-   if(gpro_t.water_pos_warning_flag == true){
 
-        if(gpro_t.gTimer_water_led_blink > 0){
+   if(gpro_t.water_pos_warning_flag == false) return ;
+
+      if(gpro_t.gTimer_water_led_blink > 0){
 		    gpro_t.gTimer_water_led_blink =0;
 			LED_WATER_FULL_TOGGLE();
+      }
+  
 
-
-		}
-
-   }
-   else{
-     LED_WATER_FULL_OFF();
-
-   }
 }
 /**
 *@brief:  
@@ -70,12 +61,6 @@ void water_full_led_blink(void)
 **/
 
 
-
-/**
-*@brief:  water of detected display led
-*@param:
-*@notice
-**/
 
 
 

@@ -42,18 +42,18 @@ Run_Ref_t gl_ref;
 
 // --- 任务函数声明 ---
 
-static void handler_display_gxht40ad_value(void);
+static void handler_display_aht30_value(void);
 static void handler_AI_module_action(void);
-static void handler_time_timer(void);
-
+static void handler_water_full_blink(void); 
 
 
 // 2. 任务注册表：将标志位地址与函数关联
 static Task_Config_t g_tasks[] = {
     // last_tick,  period(ms),  task_handler
     {0,            55,         handler_AI_module_action},//10ms*50=500ms
-    {0,            100,        handler_display_gxht40ad_value},
-    {0,            220,        handler_time_timer}
+    {0,            100,        handler_display_aht30_value},
+    {0,			   60,		   handler_water_full_blink}
+    
  
  };
 
@@ -96,19 +96,21 @@ static void power_on_initial(void)
    	  gon_t.off_step = 0;
       gpro_t.g_fan_speed =3;
       gpro_t.g_plasma_flag = true;
-	  gpro_t.g_ai_flag = true;
+	  gpro_t.g_ai_flag = true; //default
+	  gpro_t.g_tec_flag = true;
+	  
 
 	  //time
+	  #if 0
 	  time_t.g_has_been_key_flag = false;
 	  time_t.g_timer_flag =0;
 	  time_t.g_time_hours =0;
 	  time_t.g_time_minutes =0;
 	  time_t.g_time_seconds =0 ;
-	
-       //error 
-	   gpro_t.fan_warning_flag=0;
-	  //wifi 
-	  //gpro_t.water_pos_warning_flag=0;
+	  #endif 
+      
+	   gpro_t.fan_warning_flag= false ;
+	 
       
 	  TM1639_Clear();
   
@@ -120,8 +122,9 @@ static void power_on_initial(void)
    case 1:
     
      //tm1639_display_temperature_digit(gpro_t.temperature);
-     tm1639_display_time_digit(0);
-     tm1639_display_humidity_digit(gpro_t.humidity);
+     //tm1639_display_temperature_digit(gpro_t.temperature) ;//tm1639_display_time_digit(0);
+     //tm1639_display_humidity_digit(gpro_t.humidity);
+    tm1639_display_temp_humidity(gpro_t.temperature, gpro_t.humidity);
     gon_t.on_step =2;
 
 
@@ -154,23 +157,9 @@ void power_on_handler(void)
 		  power_on_initial();
         }
 		else{
-	 // ✨【新增：紧急事件拦截响应】✨
-        // 如果按键任务设置完温度，将 g_pro.g_immediate_heat_f 置为 1
-          if(time_t.g_key_set_timer_flag == true && gpro_t.gTimer_set_timer_counter > 3){
-
-			  tm1639_set_timer_digit(time_t.g_time_hours);
-		      if(time_t.g_time_hours > 0 && time_t.g_has_been_key_flag == 1){
-			  	time_t.g_has_been_key_flag =0;
-			  	time_t.g_timer_flag = true;
-				time_t.g_time_seconds =0;
-			    time_t.g_time_minutes=0;
-		      }
-			  else time_t.g_timer_flag = false;
-			  
-			  time_t.g_key_set_timer_flag= false;
-			  
-
-		  }
+	     //【新增：紧急事件拦截响应】✨
+         //如果按键任务设置完温度，将 g_pro.g_immediate_heat_f 置为 1
+   
           power_on_cycle_handler();
 	
 
@@ -192,16 +181,6 @@ void power_on_cycle_handler(void)
     // 通过时间片轮询核心算法，分时调用各个功能模块
     for (uint8_t i = 0; i < TASK_COUNT; i++) 
     {
-
-       // 【关键对齐】：将配置表的 ms 转换为当前硬件环境的 Tick 数
-        // 既然 1 Tick = 10ms，那么 Tick数 = ms / 10
-        //uint32_t period_tick = g_tasks[i].period_ms / 10;
-        
-        // 防止配置错误：如果误填了小于 10ms 的周期，强制算作 1 个 Tick
-        
-       // if (period_tick == 0) {
-         //   period_tick = 1; 
-       // }
 
         // 使用纯 Tick 单位进行无符号减法，完美天然支持死循环绕回（Overflow）
 		if ((current_tick - g_tasks[i].last_tick) >= g_tasks[i].period_ms) 
@@ -238,10 +217,11 @@ void power_on_cycle_handler(void)
  * 返回值:无
  *
  ************************************************************************/
-void handler_display_gxht40ad_value(void)
+void handler_display_aht30_value(void)
 {
+  #if 0
    if(gpro_t.fan_warning_flag==false){
-	 //tm1639_display_temperature_digit(gpro_t.temperature);
+	 tm1639_display_temperature_digit(gpro_t.temperature);
 
      tm1639_display_humidity_digit(gpro_t.humidity);
 
@@ -250,63 +230,40 @@ void handler_display_gxht40ad_value(void)
        SMG_Display_Err(0x02);//is fan is warning.
 
 	}
+ #else 
+	//tm1639_display_temperature_digit(gpro_t.temperature);
+	
+    //tm1639_display_humidity_digit(gpro_t.humidity);
+    tm1639_display_temp_humidity(gpro_t.temperature, gpro_t.humidity);
+
+
+ #endif 
 
 
 }
-
+/**
+  * @brief  
+  * @note  
+  * @param: 
+  *
+**/
 static void handler_AI_module_action(void)
 {
    ai_module_hanlder();
-   water_full_led_blink();
+   
 }
-
-static void handler_time_timer(void)
+/**
+  * @brief  
+  * @note  
+  * @param: 
+  *
+**/
+static void handler_water_full_blink(void)
 {
-      switch(time_t.g_timer_flag){
-
-	  case 0:
-	      if(time_t.g_time_seconds > 59 ){
-			 time_t.g_time_seconds =0;
-			 time_t.g_time_minutes++;
-		     if(time_t.g_time_minutes > 59){
-                time_t.g_time_minutes=0;
-                time_t.g_time_hours ++ ;
-				if(time_t.g_time_hours > 99)time_t.g_time_hours =0;
-			 }
-
-	      }
-
-
-	  break;
-
-	  case 1:
-
-	    if(time_t.g_time_seconds > 59 ){
-			   time_t.g_time_seconds =0;
-               time_t.g_time_minutes--;
-
-               if(time_t.g_time_minutes < 0){
-
-			      time_t.g_time_minutes = 59;
-				  time_t.g_time_hours --;
-
-				  if(time_t.g_time_hours < 0){
-    
-					  gon_t.off_step=0;
-	                  SendWifiData_To_Cmd(0x01,0);
-				  }
-
-			   }
-
-        }
-
-	    break;
-
-
-
-      }
-
+	water_full_led_blink();
 }
+
+
 /************************************************************************
  *
  * Function Name: 
@@ -339,7 +296,7 @@ static void power_off_handler(void)
 
 		   if(gpro_t.gTimer_counter > 6){
 		   	gpro_t.gTimer_counter=0;
-		   SendData_Set_Command(0x11,0x01);
+		    SendData_Set_Command(0x11,0x01);
 
 		   	}
 		   gon_t.off_step = 0;
@@ -348,33 +305,12 @@ static void power_off_handler(void)
 	
    }
 }
-
 /**
   * @brief  
   * @note  
   * @param: 
   *
 **/
-
-
-
-
-
-/**
-	*
-	*@brief 
-	*@notice
-	*@param
-	*
-**/
-
-/**
-  * @brief  
-  * @note  
-  * @param: 
-  *
-**/
-uint8_t power_counter;
 void power_on_off_handler(void)
 {
 
@@ -394,9 +330,6 @@ void power_on_off_handler(void)
 	  break;
       }
 
- 
-
-	
 }
 /**
   * @brief  
