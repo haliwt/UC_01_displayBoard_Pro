@@ -12,6 +12,9 @@
 #define ACK_SUCCESS 0x00U
 #define ACK_FAILURE 0x01U
 
+UartRxFrame_t rx_frame;
+
+
 #if 0
 typedef struct Msg
 {
@@ -57,14 +60,14 @@ uint8_t bcc_check(const unsigned char *data, int len)
 
 /********************************************************************************
 	**
-	*Function Name:void usart1_isr_callback_handler(void)
+	*Function Name:void usart2_isr_callback_handler(void)
 	*Function :  this is receive data from mainboard.
 	*Input Ref:NO
 	*Return Ref:NO
 	*
 *******************************************************************************/
 #if 0
-void usart1_isr_callback_handler(uint8_t data)
+void usart2_isr_callback_handler(uint8_t data)
 {
    volatile static uint8_t rx_state;
    static UartRxFrame_t rx_frame;
@@ -164,10 +167,10 @@ void usart1_isr_callback_handler(uint8_t data)
 
 }
 #else 
-void usart1_isr_callback_handler(uint8_t data)
+void usart2_isr_callback_handler(uint8_t data)
 {
     static uint8_t rx_state = 0;
-    static UartRxFrame_t rx_frame;
+  //  static UartRxFrame_t rx_frame;
 
     switch (rx_state)
     {

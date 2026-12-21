@@ -20,7 +20,7 @@
 #define LL_KEY_WATER_Pin 				LL_GPIO_PIN_4
 
 #define KEY_PLASMA_GPIO_Port 			GPIOA
-#define LL_KEY_PLASMA_Pin 				LL_GPIO_PIN_5
+#define LL_KEY_PLASMA_Pin 				LL_GPIO_PIN_15
 
 
 

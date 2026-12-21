@@ -21,7 +21,7 @@ extern "C" {
 #include <stdint.h>  
 
 
-void UART1_Int_Call(void);
+void UART2_Int_Call(void);
 
 
 void UART2_Configuration(void);//void UART1_Configuration(void);

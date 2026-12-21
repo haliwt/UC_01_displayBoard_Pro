@@ -146,7 +146,7 @@ void UART2_TX_RX_DMA_Init(void)
     while( ((DMA_CHANNEL2 -> CCR) & 0x1) != 0x00);
 
 
-    DMA_InitStructure.PeriphOrM2MSrcAddress  = (uint32_t)&UART1->TDR;                  //指定DMA搬移对应的目的外设地址
+    DMA_InitStructure.PeriphOrM2MSrcAddress  = (uint32_t)&UART2->TDR;                  //指定DMA搬移对应的目的外设地址
     DMA_InitStructure.MemoryOrM2MDstAddress  = (uint32_t)&outputBuf[0];                   //指定DMA搬移对应的源内存地址
     DMA_InitStructure.Direction              = LL_DMA_DIRECTION_MEMORY_TO_PERIPH;      //指定DMA搬移方向:内存->外设
     DMA_InitStructure.Mode                   = LL_DMA_MODE_NORMAL;                     //普通模式
@@ -175,8 +175,11 @@ void UART2_TX_RX_DMA_Init(void)
    #endif 
 	// LL_SYSCFG_SetDMARemap_CH2(LL_SYSCFG_DMA_MAP_UART1_TX);                          //映射DMA通道2作为串口1的发送功能
       LL_SYSCFG_SetDMARemap_CH2(LL_SYSCFG_DMA_MAP_UART2_TX);
-    
-    //LL_DMA_DisableChannel(DMA,LL_DMA_CHANNEL_1);
+       /* 2. 【关键修复】必须使能 UART2 的 TX DMA 请求，否则 UART2 不会触发 DMA 搬运！ */
+       LL_UART_EnableDMAReq_TX(UART2);
+
+
+	  //LL_DMA_DisableChannel(DMA,LL_DMA_CHANNEL_1);
      LL_DMA_EnableChannel(DMA,LL_DMA_CHANNEL_2);
 
 }
@@ -189,11 +192,23 @@ void UART2_TX_RX_DMA_Init(void)
 void UART2_DMA_Disp_Send(const uint8_t *pData, uint16_t Size)
 {
 
-  //LL_DMA_DisableChannel(DMA, LL_DMA_CHANNEL_1);
-  //LL_SYSCFG_SetDMARemap_CH1(LL_SYSCFG_DMA_MAP_UART1_RX);
+   /* 1. 安全边界检查：指针为空或长度为0时直接退出，拒绝非法非法操作 */
+  if (pData == NULL || Size == 0) return ;
+  /* 1. 等待上一次 DMA 发送完成（如果通道还开启着，说明还没发完） */
+ // while(LL_DMA_IsActiveFlag_TC2(DMA)!= SET);  //wait transmit finish     
+  while(LL_DMA_IsEnabledChannel(DMA, LL_DMA_CHANNEL_2) && LL_DMA_GetDataLength(DMA,LL_DMA_CHANNEL_2) > 0);
 
-  LL_DMA_DisableChannel(DMA, LL_DMA_CHANNEL_2);
-  LL_SYSCFG_SetDMARemap_CH2(LL_SYSCFG_DMA_MAP_UART1_TX);
+
+  LL_DMA_DisableChannel(DMA,LL_DMA_CHANNEL_2);
+  /* 2. 清除通道 2 的传输完成标志位 */
+  LL_DMA_ClearFlag_TC2(DMA);
+
+  /* 3. 动态重新配置内存地址和数据长度 */
+  LL_DMA_SetMemoryAddress(DMA, LL_DMA_CHANNEL_2, (uint32_t)pData);
+  LL_DMA_SetDataLength(DMA, LL_DMA_CHANNEL_2, Size);
+
+  /* 4. 使能 DMA 通道，立刻启动硬件级发送 */
+  LL_DMA_EnableChannel(DMA, LL_DMA_CHANNEL_2);
 }
 
 

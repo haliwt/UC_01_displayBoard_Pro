@@ -17,8 +17,8 @@
 
 
 #define STACK_SIZE_KEY  512//256//512//1792//3072//2048//1024//896//768
-#define STACK_SIZE_DECODER  512//512//512//256
-#define STACK_SIZE_UI    1024//1536//1536//1024//256
+#define STACK_SIZE_DECODER  1024//512//512//512
+#define STACK_SIZE_UI     512//1024//1536//1536//1024//256
 #define STACK_SIZE_EVENT  512
 
 
@@ -247,18 +247,21 @@ void tx_application_define(void *first_unused_memory)
   * @param	 None
   * @retval  None
 **/
+
+ uint16_t power_cnt = 0,plasma_cnt;
+
  static void key_thread_entry(ULONG thread_input)
  {
    (void)thread_input;  /* 消除未使用的参数警告 */
 
     static uint16_t ai_cnt = 0;
     static uint16_t fan_cnt = 0;
-    static uint16_t plasma_cnt = 0;
-    static uint16_t power_cnt = 0;
+   // static uint16_t plasma_cnt = 0;
+   // static uint16_t power_cnt = 0;
 	static uint16_t  water_cnt  =0 ;
     static uint16_t  water_pump_on_f;
 	
-    const uint16_t LONG_PRESS_TIME = 40;   // 300 * 10ms = 3000ms
+    const uint16_t LONG_PRESS_TIME = 50;   // 300 * 10ms = 3000ms
   
   
  
@@ -295,7 +298,7 @@ void tx_application_define(void *first_unused_memory)
         ai_cnt = 0;
 
 	}
-    else if (KEY_FAN_VALUE() == KEY_DOWN  && gpro_t.g_power_flag == true && gpro_t.g_ai_flag == false){ //up key
+    else if(KEY_FAN_VALUE() == KEY_DOWN  && gpro_t.g_power_flag == true && gpro_t.g_ai_flag == false){ //up key
 		  fan_cnt++;
         if(fan_cnt == LONG_PRESS_TIME){
             tx_event_flags_set(&key_event, KEY_FAN_LONG, TX_OR);
@@ -310,13 +313,13 @@ void tx_application_define(void *first_unused_memory)
 
          fan_cnt = 0;
 	}
-	else if (KEY_PLASMA_VALUE() == KEY_DOWN && gpro_t.g_power_flag == true && gpro_t.g_ai_flag == false){ //dwon key
+	else if(KEY_PLASMA_VALUE() == KEY_DOWN && gpro_t.g_power_flag == true && gpro_t.g_ai_flag == false){ //dwon key
 		
 		  plasma_cnt++;
-          if(plasma_cnt == LONG_PRESS_TIME ){
+          //if(plasma_cnt == LONG_PRESS_TIME ){
 		  	  
-                tx_event_flags_set(&key_event, KEY_PLASMA_LONG, TX_OR);
-          	}
+               // tx_event_flags_set(&key_event, KEY_PLASMA_LONG, TX_OR);
+          	//}
 		
     }
 	else if(plasma_cnt > 0 && KEY_PLASMA_VALUE() == KEY_UP){

@@ -160,6 +160,7 @@ void TIM17_IRQHandler(void)
   * @param  None
   * @retval None
   */
+#if 0
 void UART1_IRQHandler(void)
 {
   //extern void UART1_Int_Call(void);
@@ -168,12 +169,20 @@ void UART1_IRQHandler(void)
  
   /* USER CODE END UART1_IRQHandler */
 }
-
+#endif 
 /**
-  * @brief  This function handles UART2_IRQn wifi.
+  * @brief  This function handles UART2_IRQn.
   * @param  None
   * @retval None
   */
+void UART2_IRQHandler(void)
+{
+  //extern void UART2_Int_Call(void);
+  UART2_Int_Call();
+  /* USER CODE BEGIN UART2_IRQHandler */
+  
+  /* USER CODE END UART2_IRQHandler */
+}
 
 
 /* USER CODE BEGIN 1 */

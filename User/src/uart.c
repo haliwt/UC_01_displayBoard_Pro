@@ -23,12 +23,15 @@ void UART2_Configuration(void)
 
   LL_UART_DeInit(UART2);
   LL_UART_StructInit(&UART_InitStructure);
-  UART_InitStructure.BaudRate = 115200;
+  UART_InitStructure.BaudRate = 9600;
   UART_InitStructure.DataWidth = LL_UART_DATAWIDTH_8B;
   UART_InitStructure.StopBits = LL_UART_STOPBITS_1;
   UART_InitStructure.Parity = LL_UART_PARITY_NONE;
   UART_InitStructure.TransferDirection = LL_UART_DIRECTION_TX_RX;
   LL_UART_Init(UART2, &UART_InitStructure);
+
+  LL_UART_EnableIT_RXNE(UART2);
+  LL_UART_EnableIT_TC(UART2);
 
   LL_UART_Enable(UART2);
 }
@@ -145,6 +148,8 @@ void UART_Configuration(uint32_t Baudrate)
 
 #endif 
 
+
+#if 0
 void UART1_Int_Call(void)
 {
 
@@ -157,7 +162,7 @@ void UART1_Int_Call(void)
     /* USER CODE BEGIN Code_UART1_Int_Call_UART_FLAG_RXNE */
      // UART_ReceiveData(UART1);
      data = LL_UART_ReceiveData8(UART1);
-	 usart1_isr_callback_handler(data);
+	 usart2_isr_callback_handler(data);
     
     /* USER CODE END Code_UART1_Int_Call_UART_FLAG_RXNE */
   }
@@ -186,7 +191,7 @@ void UART1_Int_Call(void)
         LL_UART_ClearFlag_IDLE(UART1);
         LL_UART_ClearFlag_RTO(UART1);
        data = LL_UART_ReceiveData8(UART1);
-	    usart1_isr_callback_handler(data);
+	    usart2_isr_callback_handler(data);
 
    	}
 
@@ -194,7 +199,53 @@ void UART1_Int_Call(void)
 
   #endif 
 }
+#else 
+void UART2_Int_Call(void)
+{
 
+  volatile uint8_t data ;
+  if(LL_UART_IsActiveFlag_RXNE(UART2)&& LL_UART_IsEnabledIT_RXNE(UART2))
+  {
+    /* USER CODE BEGIN Code_UART2_Int_Call_UART_FLAG_RXNE */
+    // UART_ReceiveData(UART2);
+
+	 data = LL_UART_ReceiveData8(UART2);
+	 usart2_isr_callback_handler(data);
+
+	 /* USER CODE END Code_UART2_Int_Call_UART_FLAG_RXNE */
+  }
+
+   if(LL_UART_IsActiveFlag_ORE(UART2)){
+
+      #if 1
+		  volatile uint32_t dummy_read = UART2->RDR;
+
+	      ((void)dummy_read);
+     #else 
+	    data = LL_UART_ReceiveData8(UART2);
+        (void)data;
+        LL_UART_ClearFlag_ORE(UART2);
+
+
+	 #endif 
+
+	}
+
+  if (LL_UART_IsActiveFlag_TC(UART2) && LL_UART_IsEnabledIT_TC(UART2))
+  {
+    /* USER CODE BEGIN Code_UART2_Int_Call_UART_FLAG_TC */
+    
+    /* USER CODE END Code_UART2_Int_Call_UART_FLAG_TC */
+    LL_UART_ClearFlag_TC(UART2);
+  }
+
+  UART2->ICR = 0xFF;
+}
+
+
+
+
+#endif 
 
 
 

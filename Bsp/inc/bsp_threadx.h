@@ -16,6 +16,9 @@ typedef struct {
 } UartRxFrame_t;
 
 /* 声明外部队列句柄（实际定义在 bsp_threadx.c 中） */
+
+
+
 extern TX_QUEUE g_usart1_rx_queue;
 
 /* 声明初始化与解码接口 */

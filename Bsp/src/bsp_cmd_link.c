@@ -21,7 +21,7 @@ volatile uint8_t usart2_transOngoingFlag;
 
 
 
-void send_usart1_data(const uint8_t *pdata,uint8_t length)
+void send_usart2_data(const uint8_t *pdata,uint8_t length)
 {
 
    UART2_DMA_Disp_Send(pdata, length);
@@ -57,7 +57,7 @@ void sendData_Real_TimeHum(uint8_t hum,uint8_t temp)
 	//outputBuf[i]=crc;
 	transferSize=9;
 	//usart1_dma_send(outputBuf,transferSize);
-	send_usart1_data(outputBuf,transferSize);
+	send_usart2_data(outputBuf,transferSize);
 //	if(transferSize)
 //	{
 //		while(transOngoingFlag); //UART interrupt transmit flag ,disable one more send data.
@@ -92,7 +92,7 @@ void SendWifiData_To_PanelTime(uint8_t hours,uint8_t minutes,uint8_t seconds)
 
 	transferSize=10;
 	
-	send_usart1_data(outputBuf,transferSize);
+	send_usart2_data(outputBuf,transferSize);
 //	if(transferSize)
 //	{
 //	while(transOngoingFlag); //UART interrupt transmit flag ,disable one more send data.
@@ -120,7 +120,7 @@ void SendData_Set_Command(uint8_t cmd,uint8_t data)
 
 		transferSize=7;
 
-		send_usart1_data(outputBuf,transferSize);
+		send_usart2_data(outputBuf,transferSize);
 //		if(transferSize)
 //		{
 //			while(transOngoingFlag);
@@ -152,7 +152,7 @@ void SendWifiData_To_PanelWindSpeed(uint8_t dat1)
         outputBuf[7] = bcc_check(outputBuf,7);
         
         transferSize=8;
-		send_usart1_data(outputBuf,transferSize);
+		send_usart2_data(outputBuf,transferSize);
 //        if(transferSize)
 //        {
 //            while(transOngoingFlag); //UART interrupt transmit flag ,disable one more send data.
@@ -182,7 +182,7 @@ void SendWifiData_To_Cmd(uint8_t cmd,uint8_t data)
         outputBuf[6] = bcc_check(outputBuf,6);
         
         transferSize=7;
-		send_usart1_data(outputBuf,transferSize);
+		send_usart2_data(outputBuf,transferSize);
 //        if(transferSize)
 //        {
 //            while(transOngoingFlag); //UART interrupt transmit flag ,disable one more send data.
@@ -204,7 +204,7 @@ void SendWifiData_olderCmd(uint8_t cmd,uint8_t data)
         outputBuf[5] = bcc_check(outputBuf,5);
         
         transferSize=6;
-		send_usart1_data(outputBuf,transferSize);
+		send_usart2_data(outputBuf,transferSize);
 //        if(transferSize)
 //        {
 //            while(transOngoingFlag); //UART interrupt transmit flag ,disable one more send data.
@@ -236,7 +236,7 @@ void SendWifiData_To_Data(uint8_t cmd,uint8_t data)
         outputBuf[7] = bcc_check(outputBuf,7);
         
         transferSize=8;
-		send_usart1_data(outputBuf,transferSize);
+		send_usart2_data(outputBuf,transferSize);
 //        if(transferSize)
 //        {
 //            while(transOngoingFlag); //UART interrupt transmit flag ,disable one more send data.
@@ -266,7 +266,7 @@ void SendWifiData_Answer_Cmd(uint8_t cmd ,uint8_t data)
         outputBuf[6] = bcc_check(outputBuf,6);
         
         transferSize=7;
-		send_usart1_data(outputBuf,transferSize);
+		send_usart2_data(outputBuf,transferSize);
 //        if(transferSize)
 //        {
 //            while(transOngoingFlag); //UART interrupt transmit flag ,disable one more send data.

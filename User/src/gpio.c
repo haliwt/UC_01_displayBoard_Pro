@@ -141,12 +141,12 @@ void GPIO_Configuration(void)
   // UART2_RX
   LL_GPIO_StructInit(&GPIO_InitStruct);
   GPIO_InitStruct.Alternate = LL_GPIO_AF_1;
-  GPIO_InitStruct.Pin = LL_KEY_PLASMA_Pin;
+  GPIO_InitStruct.Pin = LL_GPIO_PIN_5;
   GPIO_InitStruct.Mode = LL_GPIO_MODE_ALTERNATE;
   GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_PUSHPULL;
   GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_VERY_HIGH;
   GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;
-  LL_GPIO_Init(KEY_PLASMA_GPIO_Port, &GPIO_InitStruct);
+  LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   // GPIO_Input
   LL_GPIO_StructInit(&GPIO_InitStruct);
@@ -154,6 +154,13 @@ void GPIO_Configuration(void)
   GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;
   LL_GPIO_Init(KEY_AI_GPIO_Port, &GPIO_InitStruct);
+
+   // GPIO_Input
+  LL_GPIO_StructInit(&GPIO_InitStruct);
+  GPIO_InitStruct.Pin = LL_KEY_PLASMA_Pin;
+  GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;
+  LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   // GPIO_Output
   LL_GPIO_SetOutputPin(LED_PLASMA_GPIO_Port, LL_LED_PLASMA_Pin);
