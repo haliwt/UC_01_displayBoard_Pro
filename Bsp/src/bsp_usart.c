@@ -1355,7 +1355,7 @@ typedef void (*ack_handler_fn_t)(const uint8_t *pdata);
 // 紧凑型应答路由条目（8字节对齐，零警告）
 typedef struct {
     uint8_t          orig_cmd;     // 应答对应的原命令字 (pdata[3])
-    uint8_t          reserved[3];  // 显式对齐填充，消除 -Wpadded 警告
+    //uint8_t          reserved[3];  // 显式对齐填充，消除 -Wpadded 警告
     ack_handler_fn_t handler;      // 专属状态同步函数
 } ack_route_t;
 
@@ -1394,13 +1394,13 @@ static void on_ack_power(const uint8_t *pdata)
 
 // 应答路由总表（存入 Flash，目前仅 1 条有效业务，仅占 8 字节 Flash；后续随用随加）
 static const ack_route_t k_ack_routes[] = {
-    { 0x01U, {0}, on_ack_power      }, // 开关机应答
-    // { 0x02U, {0}, on_ack_ptc        }, // 预留：PTC 应答
-    // { 0x03U, {0}, on_ack_plasma     }, // 预留：等离子应答
-    // { 0x04U, {0}, on_ack_ultrasonic }, // 预留：超声波应答
-    // { 0x05U, {0}, on_ack_wifi       }, // 预留：Wi-Fi 配网应答
-    // { 0x10U, {0}, on_ack_0x10       }, // 预留：0x10 应答
-    // { 0x1CU, {0}, on_ack_time       }, // 预留：时间同步应答
+    { 0x01U, on_ack_power      }, // 开关机应答
+    // { 0x02U, on_ack_ptc        }, // 预留：PTC 应答
+    // { 0x03U, on_ack_plasma     }, // 预留：等离子应答
+    // { 0x04U, on_ack_ultrasonic }, // 预留：超声波应答
+    // { 0x05U, on_ack_wifi       }, // 预留：Wi-Fi 配网应答
+    // { 0x10U, on_ack_0x10       }, // 预留：0x10 应答
+    // { 0x1CU, on_ack_time       }, // 预留：时间同步应答
 };
 
 void parse_copy_cmd_or_data_handler(uint8_t *pdata)

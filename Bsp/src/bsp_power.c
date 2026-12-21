@@ -69,6 +69,7 @@ static void power_on_handler(void);
 static void power_off_handler(void);
 static void power_on_initial(void);
 static void power_on_cycle_handler(void);
+static void led_power_blink_handler(void);
 
 
 
@@ -306,10 +307,20 @@ static void power_off_handler(void)
 			  time_t.g_time_minutes =0;
 			  time_t.g_time_seconds =0 ;
 
+			  power_off_led_handler();
+		
+	           TM1639_All_Off();
+
 
 
 		
-		   gon_t.off_step = 0;
+		   gon_t.off_step = 1;
+
+		 break;
+
+		 case 1:
+
+		      led_power_blink_handler();
 
 		 break;
 	
@@ -321,7 +332,16 @@ static void power_off_handler(void)
   * @param: 
   *
 **/
+static void led_power_blink_handler(void)
+{
+    if(gpro_t.gTimer_counter > 0){
+         gpro_t.gTimer_counter=0;
+		 LED_POWER_TOGGLE();
 
+	}
+
+
+}
 
 /**
   * @brief  
