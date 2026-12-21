@@ -23,20 +23,17 @@
 #define LED_WATER_OFF()        			LL_GPIO_ResetOutputPin(LED_WATER_GPIO_Port, LL_LED_WATER_Pin)
 #define LED_WATER_FULL_TOGGLE()       	LL_GPIO_TogglePin(LED_WATER_GPIO_Port, LL_LED_WATER_Pin)
 
-<<<<<<< HEAD
+
 #define LED_HUM_ON()     do{LED_HUM_GPIO_Port ->BSRR = (uint32_t)LL_LED_HUM_Pin << 16;}while(0)
 #define LED_HUM_OFF()     do{LED_HUM_GPIO_Port ->BSRR = LL_LED_HUM_Pin << 16;}while(0)
-=======
-
-//WATER FULL OR EMPTY
-#define LED_WATER_FULL_ON()      	LL_GPIO_ResetOutputPin(LED_WATER_FULL_GPIO_Port,LL_LED_WATER_FULL_Pin)
-#define LED_WATER_FULL_OFF()        LL_GPIO_SetOutputPin(LED_WATER_FULL_GPIO_Port,LL_LED_WATER_FULL_Pin)
-#define LED_WATER_FULL_TOGGLE()       LL_GPIO_TogglePin(LED_WATER_FULL_GPIO_Port,LL_LED_WATER_FULL_Pin)
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 
-#define LED_WATER_INDICATE_ON()    	LL_GPIO_ResetOutputPin(LED_WATER_INDICAT_GPIO_Port,LL_LED_WATER_INDICAT_Pin)
-#define LED_WATER_INDICATE_OFF()    LL_GPIO_SetOutputPin(LED_WATER_INDICAT_GPIO_Port,LL_LED_WATER_INDICAT_Pin)
+
+
+
+
+
+
 
 
 

@@ -13,7 +13,7 @@
 #include "bsp.h"
 
 
-<<<<<<< HEAD
+
 // UART2 初始化配置
 void UART2_Configuration(void)
 {
@@ -66,9 +66,9 @@ void UART1_Configuration(void)
 
 <<<<<<< HEAD
 #endif 
-=======
 
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
+
+
 #if 0
 /*********************************************************************************
 * Function    : UART Configuration
@@ -235,7 +235,7 @@ void UART2_DMA_Wifi_Send(const uint8_t *pData, uint16_t Size)
 **********************************************************************************/
 int fputc(int ch, FILE *f)
 {
-    LL_UART_TransmitData8(UART1, ch);
+    LL_UART_TransmitData8(UART2, ch);
     while(LL_UART_IsActiveFlag_TC(UART1) == RESET);    
     return ch;
 }
@@ -247,7 +247,7 @@ void My_UART_SendChar(uint8_t ch)
 {
     // 只有时钟开启且寄存器有效时，这样写才安全
     // 如果怕卡死，这里甚至不需要等
-    UART1->TDR = ch; 
+    UART2->TDR = ch; 
 }
 
 

@@ -6,7 +6,7 @@
 uint8_t BUFFER[BUF_SIZE];
 
 
-<<<<<<< HEAD
+
 #if 0 //older PCB
 // DMA 初始化配置
 void DMA_Configuration()
@@ -22,14 +22,12 @@ void DMA_Configuration()
 }
 #else 
 
-=======
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 // DMA 初始化配置
 void DMA_Configuration()
 {
   LL_APB1_GRP2_EnableClock(LL_APB1_GRP2_PERIPH_SYSCFG);
   LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_DMA);
-<<<<<<< HEAD
+
   LL_DMA_DisableChannel(DMA, LL_DMA_CHANNEL_1);
   LL_SYSCFG_SetDMARemap_CH1(LL_SYSCFG_DMA_MAP_UART2_RX);
 
@@ -191,8 +189,6 @@ void UART2_TX_RX_DMA_Init(void)
 void UART2_DMA_Disp_Send(const uint8_t *pData, uint16_t Size)
 {
 
-=======
-  
   //LL_DMA_DisableChannel(DMA, LL_DMA_CHANNEL_1);
   //LL_SYSCFG_SetDMARemap_CH1(LL_SYSCFG_DMA_MAP_UART1_RX);
 
@@ -264,7 +260,6 @@ void UART1_TX_RX_DMA_Init(void)
 void UART1_DMA_Disp_Send(const uint8_t *pData, uint16_t Size)
 {
 
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
   /* 1. 安全边界检查：指针为空或长度为0时直接退出，拒绝非法非法操作 */
   if (pData == NULL || Size == 0) return ;
   /* 1. 等待上一次 DMA 发送完成（如果通道还开启着，说明还没发完） */
@@ -285,11 +280,10 @@ void UART1_DMA_Disp_Send(const uint8_t *pData, uint16_t Size)
 }
 
 
-<<<<<<< HEAD
+
 
 
 
 #endif 
 
-=======
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
+

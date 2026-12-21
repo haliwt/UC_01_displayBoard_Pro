@@ -30,11 +30,7 @@ void UART2_Configuration(void);//void UART1_Configuration(void);
 
 
 
-<<<<<<< HEAD
-=======
 
-
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 
 void My_UART_SendChar(uint8_t ch) ;
 

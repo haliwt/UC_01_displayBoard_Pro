@@ -23,11 +23,10 @@ volatile uint8_t usart2_transOngoingFlag;
 
 void send_usart1_data(const uint8_t *pdata,uint8_t length)
 {
-<<<<<<< HEAD
+
    UART2_DMA_Disp_Send(pdata, length);
-=======
-   UART1_DMA_Disp_Send(pdata, length);
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
+
+
 }
 
 

@@ -54,27 +54,6 @@ uint8_t bcc_check(const unsigned char *data, int len)
 }
 
 
-static void parse_cmd_or_data(uint8_t *pddata);
-static void parse_copy_cmd_or_data_handler(uint8_t *pdata);
-
-/**********************************************************************
-    *
-    *Function Name:uint8_t bcc_check(const unsigned char *data, int len) 
-    *Function: BCC????
-    *Input Ref:NO
-    *Return Ref:NO
-    *
-**********************************************************************/
-uint8_t bcc_check(const unsigned char *data, int len) 
-{
-    unsigned char bcc = 0;
-    for (int i = 0; i < len; i++) {
-        bcc ^= data[i];
-    }
-    return bcc;
-}
-
-
 
 /********************************************************************************
 	**
@@ -1309,10 +1288,8 @@ static void on_cmd_app_ai_mode(const uint8_t *pddata)
         gpro_t.g_ai_flag = 1;
     } else if (pddata[3] == 0x00) {
         gpro_t.g_ai_flag = 0;
-=======
-	if(check_bcc_code == gl_tMsg.bcc_check_code){
-		parse_cmd_or_data(gl_tMsg.usData);
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
+        
+
     }
 }
 

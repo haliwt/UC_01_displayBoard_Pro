@@ -375,7 +375,6 @@ void tx_application_define(void *first_unused_memory)
 
              key_power_short_handler();
 		} 
-<<<<<<< HEAD
 		else if(flags & KEY_POWER_LONG  && gpro_t.fan_warning_flag ==false ){
 			    
              key_power_long_handler();
@@ -395,24 +394,6 @@ void tx_application_define(void *first_unused_memory)
 		else if(flags & KEY_WATER_SHORT  && gpro_t.fan_warning_flag == false ){
 			key_water_short_handler();
 		}
-=======
-		else if(flags & KEY_POWER_LONG  && gpro_t.fan_warning_flag ==0 ){
-			    
-             key_power_long_handler();
-		} 
-	    else if(flags & KEY_AI_SHORT  && gpro_t.fan_warning_flag ==0 ){
-             key_ai_short_handler();
-		} 
-		else if(flags & KEY_AI_LONG  && gpro_t.fan_warning_flag ==0 ){
-             //key_mode_long_handler();
-		} 
-		else if(flags & KEY_FAN_SHORT  && gpro_t.fan_warning_flag ==0 ){
-			 key_fan_short_handler();
-		}
-	    else if(flags & KEY_PLASMA_SHORT  && gpro_t.fan_warning_flag ==0){
-             key_plasma_short_handler();
-		}
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 		
 		#if DEBUG_ENABLE
 			debug_stack_key_event_check();

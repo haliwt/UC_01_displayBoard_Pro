@@ -3,12 +3,10 @@
 
 
 
-<<<<<<< HEAD
+
 cmd_retry_t g_cmd_retry = {0};
 
 
-=======
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
 /**
 *
 *@brief  key of power
@@ -20,7 +18,7 @@ cmd_retry_t g_cmd_retry = {0};
 void key_power_short_handler(void)
 {
  
-<<<<<<< HEAD
+
  // 1. 无论是开还是关，都要响一下蜂鸣器并翻转状态，直接提到最前面
 =======
 	  // 1. 无论是开还是关，都要响一下蜂鸣器并翻转状态，直接提到最前面
@@ -151,26 +149,8 @@ void key_ai_short_handler(void)
 	SendData_Set_Command(0x07,gpro_t.g_ai_flag);//if not open plasma and TEC 
 	tx_thread_sleep(2);
 }
-/**
-*
-*@brief  fan is dec press.
-*@notice
-*@param
-*
-**/
 
-void key_ai_short_handler(void)
-{
 
-   gpro_t.g_ai_flag = !gpro_t.g_ai_flag;
-   if(gpro_t.g_ai_flag ==true)LED_KEY_AI_ON();
-   else LED_KEY_AI_OFF();
-  
-   SendData_Set_Command(0x07,gpro_t.g_ai_flag);
-		    
-    
-
-}
 /**
 *
 *@brief 
@@ -181,7 +161,7 @@ void key_ai_short_handler(void)
 void key_fan_short_handler(void)
 {
    
-<<<<<<< HEAD
+
       if(gpro_t.g_ai_flag == true) return;
 
       gpro_t.g_fan_speed++;
@@ -191,17 +171,7 @@ void key_fan_short_handler(void)
       }
 	   SendWifiData_To_Data(0x1E,gpro_t.g_fan_speed);
 	   tx_thread_sleep(2);
-=======
-   if(gpro_t.g_ai_flag == true ) return;
-   
- 
-	  gpro_t.g_fan_speed++;
-      if (gpro_t.g_fan_speed > 3) {
-         gpro_t.g_fan_speed= 1; // 确保异常时能正确恢复到 1 档
-         SendWifiData_To_Data(0x1E,gpro_t.g_fan_speed);
-      }
-	
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
+
 
  }
    
@@ -214,11 +184,7 @@ void key_fan_short_handler(void)
 **/
 void key_plasma_short_handler(void)
 { 
-<<<<<<< HEAD
 
-
-=======
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
    if(gpro_t.g_ai_flag == true) return;
    
    gpro_t.g_plasma_flag = !gpro_t.g_plasma_flag;
@@ -227,14 +193,13 @@ void key_plasma_short_handler(void)
       LED_PLASMA_OFF();
    }
    SendData_Set_Command(0x03, gpro_t.g_plasma_flag);
-<<<<<<< HEAD
-   tx_thread_sleep(2);
 
+   tx_thread_sleep(2);
 }
+
  
-=======
- }
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
+
+
 /**
 *
 *@brief 
@@ -260,7 +225,7 @@ void ai_module_hanlder(void)
    }
 
  }
-<<<<<<< HEAD
+
 /**
 *
 *@brief  关闭制冷片--按键
@@ -292,7 +257,6 @@ void key_water_short_handler(void)
 	
 }
 
-=======
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
+
 
 
