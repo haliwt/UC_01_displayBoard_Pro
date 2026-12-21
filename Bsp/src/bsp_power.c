@@ -129,10 +129,9 @@ static void power_on_initial(void)
    case 1:
     
 
-     //tm1639_display_temperature_digit(gpro_t.temperature);
-     //tm1639_display_temperature_digit(gpro_t.temperature) ;//tm1639_display_time_digit(0);
-     //tm1639_display_humidity_digit(gpro_t.humidity);
-    tm1639_display_temp_humidity(gpro_t.temperature, gpro_t.humidity);
+     tm1639_display_temperature_digit(gpro_t.temperature);
+     tm1639_display_humidity_digit(gpro_t.humidity);
+    //tm1639_display_temp_humidity(gpro_t.temperature, gpro_t.humidity);
 
     gon_t.on_step =2;
 
@@ -246,10 +245,10 @@ void handler_display_gxht40ad_value(void)
 
 	}
  #else 
-	//tm1639_display_temperature_digit(gpro_t.temperature);
+	tm1639_display_temperature_digit(gpro_t.temperature);
 	
-    //tm1639_display_humidity_digit(gpro_t.humidity);
-    tm1639_display_temp_humidity(gpro_t.temperature, gpro_t.humidity);
+    tm1639_display_humidity_digit(gpro_t.humidity);
+   // tm1639_display_temp_humidity(gpro_t.temperature, gpro_t.humidity);
 
 
  #endif 
