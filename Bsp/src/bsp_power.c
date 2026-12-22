@@ -53,8 +53,8 @@ static Task_Config_t g_tasks[] = {
     // last_tick,  period(ms),  task_handler
 
     {0,            55,         handler_AI_module_action},//10ms*50=500ms
-    {0,            100,        handler_display_aht30_value},
-    {0,			   60,		   handler_water_full_blink}
+    {0,            200,        handler_display_aht30_value},
+    {0,			   100,		   handler_water_full_blink}
     
 
  
@@ -225,35 +225,19 @@ void power_on_cycle_handler(void)
  * 返回值:无
  *
  ************************************************************************/
-
+uint8_t aht30_counter;
 void handler_display_aht30_value(void)
 {
-  #if 0
-=======
-void handler_display_gxht40ad_value(void)
-{
->>>>>>> 9accb97395001de9c0844bb1d05a7c9ad6c06ca4
-   if(gpro_t.fan_warning_flag==false){
-	 tm1639_display_temperature_digit(gpro_t.temperature);
+   static uint8_t switch_f;
+    aht30_counter ++;
 
-     tm1639_display_humidity_digit(gpro_t.humidity);
+	switch_f = switch_f ^ 0x01;
 
-   	}
-    else{
-       SMG_Display_Err(0x02);//is fan is warning.
-<<<<<<< HEAD
-
-	}
- #else 
-	tm1639_display_temperature_digit(gpro_t.temperature);
-	
-    tm1639_display_humidity_digit(gpro_t.humidity);
+	if(switch_f ==1)
+	  tm1639_display_temperature_digit(gpro_t.temperature);
+	else
+      tm1639_display_humidity_digit(gpro_t.humidity);
    // tm1639_display_temp_humidity(gpro_t.temperature, gpro_t.humidity);
-
-
- #endif 
-
-
 
 }
 /**

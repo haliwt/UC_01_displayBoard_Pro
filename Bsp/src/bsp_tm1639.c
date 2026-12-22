@@ -228,11 +228,11 @@ void tm1639_display_temperature_digit(uint8_t num)
     // 写入十位（最左边�?
     
 
-    TM1639_Write_Digit_Full(TM1639_ADDR_DIG3_H, TM1639_ADDR_DIG1_L, TM1639_Number_Table[ten]);
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG1_H, TM1639_ADDR_DIG1_L, TM1639_Number_Table[ten]);
         
     // 写入十位（中间）
  
-    TM1639_Write_Digit_Full(TM1639_ADDR_DIG4_H, TM1639_ADDR_DIG2_L, TM1639_Number_Table[one]|TM1639_DOT);
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG2_H, TM1639_ADDR_DIG2_L, TM1639_Number_Table[one]|TM1639_DOT);
 
 
 	 
@@ -258,11 +258,11 @@ void tm1639_display_humidity_digit(uint8_t num)
     // 写入十位（最左边�?
     
 
-    TM1639_Write_Digit_Full(TM1639_ADDR_DIG1_H, TM1639_ADDR_DIG3_L, TM1639_Number_Table[ten]);
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG3_H, TM1639_ADDR_DIG3_L, TM1639_Number_Table[ten]);
         
     // 写入十位（中间）
  
-    TM1639_Write_Digit_Full(TM1639_ADDR_DIG2_H, TM1639_ADDR_DIG4_L, TM1639_Number_Table[one]);
+    TM1639_Write_Digit_Full(TM1639_ADDR_DIG4_H, TM1639_ADDR_DIG4_L, TM1639_Number_Table[one]);
 
  }
 
