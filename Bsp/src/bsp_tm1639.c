@@ -55,6 +55,7 @@ static void TM1639_Set_Brightness(uint8_t bright);  // 设置亮度
  * @param 
  * @retval
  */
+ #if 0
 void Delay_US_dht11(uint32_t us)
 {
    #if 0
@@ -96,6 +97,47 @@ void Delay_US_dht11(uint32_t us)
 
 	#endif 
 }
+#else
+void Delay_US_dht11(uint32_t us)
+{
+    if (us == 0U) {
+        return;
+    }
+
+    /* 64MHz 时钟下，1us = 64 个计数节拍 */
+    const uint32_t ticks_to_wait = us * 64U;
+    const uint32_t reload        = SysTick->LOAD;
+
+    uint32_t start_tick    = SysTick->VAL;
+    uint32_t elapsed_ticks = 0U;
+
+    while (elapsed_ticks < ticks_to_wait)
+    {
+        uint32_t current_tick = SysTick->VAL;
+
+        if (current_tick != start_tick)
+        {
+            if (current_tick < start_tick)
+            {
+                /* 正常向下递减：累加本次经过的节拍 */
+                elapsed_ticks += (start_tick - current_tick);
+            }
+            else
+            {
+                /* 发生溢出重载：累加剩余节拍 + 重载后走过的节拍 */
+                elapsed_ticks += (start_tick + (reload - current_tick) + 1U);
+            }
+            /* 更新基准点，支持跨越多轮 SysTick 周期 */
+            start_tick = current_tick;
+        }
+    }
+}
+
+
+
+
+
+#endif 
 /**
  * @brief  TM1639写入�?个字�?
  * @param  byte: 要写入的字节
