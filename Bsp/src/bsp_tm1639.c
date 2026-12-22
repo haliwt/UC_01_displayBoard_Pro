@@ -234,13 +234,13 @@ void TM1639_Set_Brightness(uint8_t bright)
  */
 void TM1639_Write_Digit_Full(uint8_t addr_h, uint8_t addr_l, uint8_t data)
 {
-    // 先写入低4�?
+    // 先写入低4bit
     TM1639_Start();
     TM1639_Write_Byte(addr_l);
     TM1639_Write_Byte(data & 0x0F);  // �?4位数�?
     TM1639_Stop();
     
-    // 再写入高4�?
+    // 再写入高4bit
     TM1639_Start();
     TM1639_Write_Byte(addr_h);
     TM1639_Write_Byte(data >> 4);  // �?4位数�?
@@ -446,5 +446,84 @@ void tm1639_display_temp_humidity(uint8_t temp, uint8_t humidity)
 
 
 
+/* ==================== 4. 显示单个数码管（自动拆分高4位与低4位地址） ==================== */
+/**
+ * @brief  在指定数码管位显示 0~9 或熄灭
+ * @param  dig_index: 数码管位置 (1 ~ 4，对应 DIG1 ~ DIG4)
+ * @param  num:       要显示的数字 (0 ~ 9)，传入 10 表示熄灭
+ * @param  show_dot:  是否点亮小数点 (true: 点亮, false: 熄灭)
+ */
+/**
+ * @brief  TM1639 数码管 0~9 基础测试（4位同步显示 0->1->...->9）
+ * @note   仅依赖现有 TM1639_Write_Digit_Full / TM1639_Number_Table，避免未定义接口
+ */
+void TM1639_Test_0_To_9_Sync(uint8_t loops, uint32_t step_ticks)
+{
+    uint8_t loop_cnt = 0U;
+
+    TM1639_Init();
+    TM1639_Clear();
+
+    while ((loops == 0U) || (loop_cnt < loops))
+    {
+        for (uint8_t num = 0U; num <= 9U; num++)
+        {
+            uint8_t seg = TM1639_Number_Table[num];
+
+            /* 第 1~4 位数码管同步显示当前数字（不带小数点） */
+            TM1639_Write_Digit_Full(TM1639_ADDR_DIG1_H, TM1639_ADDR_DIG1_L, seg);
+            TM1639_Write_Digit_Full(TM1639_ADDR_DIG2_H, TM1639_ADDR_DIG2_L, seg);
+            TM1639_Write_Digit_Full(TM1639_ADDR_DIG3_H, TM1639_ADDR_DIG3_L, seg);
+            TM1639_Write_Digit_Full(TM1639_ADDR_DIG4_H, TM1639_ADDR_DIG4_L, seg);
+
+            tx_thread_sleep(step_ticks);
+        }
+        loop_cnt++;
+    }
+}
+
+/**
+ * @brief  TM1639 数码管 0~9 进阶排查测试（逐位点亮 + 小数点验证）
+ * @note   用于确认 DIG1~DIG4 地址是否反接、段码高低半字节是否错位
+ */
+void TM1639_Test_0_To_9_Scan(uint32_t step_ticks)
+{
+    TM1639_Init();
+    TM1639_Clear();
+
+    for (uint8_t num = 0U; num <= 9U; num++)
+    {
+        for (uint8_t pos = 0U; pos < 4U; pos++)
+        {
+            uint8_t seg = TM1639_Number_Table[num];
+
+            /* 第 2 位顺便测一下小数点，确认 TM1639_DOT 是否对应期望位置 */
+            if (pos == 1U)
+            {
+                seg |= TM1639_DOT;
+            }
+
+            TM1639_Clear();
+            switch (pos)
+            {
+                case 0U:
+                    TM1639_Write_Digit_Full(TM1639_ADDR_DIG1_H, TM1639_ADDR_DIG1_L, seg);
+                    break;
+                case 1U:
+                    TM1639_Write_Digit_Full(TM1639_ADDR_DIG2_H, TM1639_ADDR_DIG2_L, seg);
+                    break;
+                case 2U:
+                    TM1639_Write_Digit_Full(TM1639_ADDR_DIG3_H, TM1639_ADDR_DIG3_L, seg);
+                    break;
+                case 3U:
+                default:
+                    TM1639_Write_Digit_Full(TM1639_ADDR_DIG4_H, TM1639_ADDR_DIG4_L, seg);
+                    break;
+            }
+
+            tx_thread_sleep(step_ticks);
+        }
+    }
+}
 
 
