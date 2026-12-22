@@ -53,7 +53,7 @@ static Task_Config_t g_tasks[] = {
     // last_tick,  period(ms),  task_handler
 
     {0,            55,         handler_AI_module_action},//10ms*50=500ms
-    {0,            200,        handler_display_aht30_value},
+    {0,            160,        handler_display_aht30_value},
     {0,			   100,		   handler_water_full_blink}
     
 
@@ -228,16 +228,32 @@ void power_on_cycle_handler(void)
 uint8_t aht30_counter;
 void handler_display_aht30_value(void)
 {
-   static uint8_t switch_f;
+   static uint8_t switch_f,dc_power_f;
     aht30_counter ++;
 
-	switch_f = switch_f ^ 0x01;
+	if(gpro_t.fan_warning_flag == true){
+        SMG_Display_Err(0x02);
 
-	if(switch_f ==1)
+	    return ;
+
+	}
+
+	if(dc_power_f==0){
+	   dc_power_f++;
 	  tm1639_display_temperature_digit(gpro_t.temperature);
-	else
-      tm1639_display_humidity_digit(gpro_t.humidity);
-   // tm1639_display_temp_humidity(gpro_t.temperature, gpro_t.humidity);
+	  tm1639_display_humidity_digit(gpro_t.humidity);
+
+
+	}
+    else{
+		switch_f = switch_f ^ 0x01;
+
+		if(switch_f ==1)
+		  tm1639_display_temperature_digit(gpro_t.temperature);
+		else
+	      tm1639_display_humidity_digit(gpro_t.humidity);
+	   // tm1639_display_temp_humidity(gpro_t.temperature, gpro_t.humidity);
+    }
 
 }
 /**
