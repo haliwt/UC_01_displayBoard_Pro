@@ -140,6 +140,9 @@ void key_ai_short_handler(void)
 
 	
 	if(gpro_t.g_ai_flag ==true){
+		gpro_t.g_fan_speed = 3;
+		gpro_t.g_plasma_flag = true;
+	    gpro_t.g_tec_flag = true;
 		LED_KEY_AI_ON();
 	}
 	else{
@@ -188,6 +191,7 @@ void key_plasma_short_handler(void)
    if(gpro_t.g_ai_flag == true) return;
    
    gpro_t.g_plasma_flag = !gpro_t.g_plasma_flag;
+   
    if(gpro_t.g_plasma_flag ==true)LED_PLASMA_ON();
    else{
       LED_PLASMA_OFF();
@@ -246,9 +250,10 @@ void key_water_short_handler(void)
 	  }
 	  else if(gpro_t.water_pos_warning_flag == false){
 		 LED_WATER_OFF();
-	  }
 
-	  if(gpro_t.water_pos_warning_flag == false){
+	  }
+	 
+    if(gpro_t.water_pos_warning_flag == false){
 
 	     SendData_Set_Command(0x0E, gpro_t.g_tec_flag);//TEC is open or close
 	     tx_thread_sleep(2);
